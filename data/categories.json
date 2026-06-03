@@ -1,0 +1,196 @@
+[
+    {
+        "id": "food_beverage",
+        "label": "Food & Beverage",
+        "color": "#d8742c",
+        "subcategories": [
+            "Restaurants",
+            "Cafes",
+            "Coffee Shops",
+            "Bakeries",
+            "Supermarkets",
+            "Butchers",
+            "Dessert Shops",
+            "Catering"
+        ],
+        "icon": "utensils"
+    },
+    {
+        "id": "islamic_orgs",
+        "label": "Islamic Organizations",
+        "color": "#7514eb",
+        "subcategories": [
+            "Mosques",
+            "Islamic Centers",
+            "Quran Schools",
+            "Educational Institutes",
+            "Charities",
+            "Event Organizers"
+        ],
+        "icon": "moon"
+    },
+    {
+        "id": "education",
+        "label": "Education",
+        "color": "#3b82f6",
+        "subcategories": [
+            "Schools",
+            "Tutors",
+            "Training Centers",
+            "Language Institutes"
+        ],
+        "icon": "pencil"
+    },
+    {
+        "id": "media_marketing",
+        "label": "Media & Marketing",
+        "color": "#00bfff",
+        "subcategories": [
+            "Videography",
+            "Photography",
+            "Graphic Design",
+            "Marketing Agencies",
+            "Social Media Management",
+            "Web Development"
+        ],
+        "icon": "video"
+    },
+    {
+        "id": "automotive",
+        "label": "Automotive",
+        "color": "#ef4444",
+        "subcategories": [
+            "Car Garages",
+            "Mechanics",
+            "Car Wash",
+            "Tire Services",
+            "Auto Parts"
+        ],
+        "icon": "car"
+    },
+    {
+        "id": "health_wellness",
+        "label": "Health & Wellness",
+        "color": "#06b6d4",
+        "subcategories": [
+            "Doctors",
+            "Dentists",
+            "Pharmacies",
+            "Fitness Centers",
+            "Nutritionists"
+        ],
+        "icon": "hand-heart"
+    },
+    {
+        "id": "retail_shopping",
+        "label": "Retail & Shopping",
+        "color": "#ec4899",
+        "subcategories": [
+            "Clothing Stores",
+            "Bookstores",
+            "Electronics",
+            "Gift Shops"
+        ],
+        "icon": "store"
+    },
+    {
+        "id": "professional_services",
+        "label": "Professional Services",
+        "color": "#64748b",
+        "subcategories": [
+            "Lawyers",
+            "Accountants",
+            "Consultants",
+            "Insurance"
+        ],
+        "icon": "banknote"
+    },
+    {
+        "id": "home_services",
+        "label": "Home Services",
+        "color": "#14b8a6",
+        "subcategories": [
+            "Cleaning",
+            "Plumbing",
+            "Electrical",
+            "Renovation"
+        ],
+        "icon": "house"
+    },
+    {
+        "id": "technology",
+        "label": "Technology",
+        "color": "#6366f1",
+        "subcategories": [
+            "IT Services",
+            "Software Development",
+            "Computer Repair"
+        ],
+        "icon": "network"
+    },
+    {
+        "id": "travel_transport",
+        "label": "Travel & Transport",
+        "color": "#f59e0b",
+        "subcategories": [
+            "Travel Agencies",
+            "Taxi Services",
+            "Car Rental"
+        ],
+        "icon": "plane"
+    },
+    {
+        "id": "real_estate",
+        "label": "Real Estate",
+        "color": "#8b5cf6",
+        "subcategories": [
+            "Agents",
+            "Property Management"
+        ],
+        "icon": "building"
+    },
+    {
+        "id": "events_entertainment",
+        "label": "Events & Entertainment",
+        "color": "#f43f5e",
+        "subcategories": [
+            "Event Planners",
+            "Decorators",
+            "Audio\/Video Services"
+        ],
+        "icon": "party-popper"
+    },
+    {
+        "id": "beauty_personal_care",
+        "label": "Beauty & Personal Care",
+        "color": "#e879f9",
+        "subcategories": [
+            "Barbers",
+            "Salons",
+            "Cosmetic Services"
+        ],
+        "icon": "hand-heart"
+    },
+    {
+        "id": "nonprofit_community",
+        "label": "Nonprofit & Community",
+        "color": "#10b981",
+        "subcategories": [
+            "Community Centers",
+            "Volunteer Organizations"
+        ],
+        "icon": "handshake"
+    },
+    {
+        "id": "Beauty & Care",
+        "label": "Beauty & Care",
+        "color": "#ff00f7",
+        "subcategories": [
+            "Salons",
+            "Barbers",
+            "Spa",
+            "Grooming"
+        ],
+        "icon": "hand-helping"
+    }
+]

@@ -1,0 +1,8 @@
+.auth-inline-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.auth-inline-link:hover {
+  text-decoration: underline;
+}

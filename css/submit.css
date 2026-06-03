@@ -1,0 +1,20 @@
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root { --bg:#111827; --surface:#1f2937; --border:#374151; --text:#f9fafb; --text-muted:#9ca3af; --accent:#22d3ee; --input-bg:#111827; --input-border:#4b5563; --shadow:0 8px 28px rgba(0,0,0,0.35); --radius:12px; }
+[data-theme="light"] { --bg:#f8f9fb; --surface:#ffffff; --border:#e5e7eb; --text:#111827; --text-muted:#6b7280; --accent:#0891b2; --input-bg:#f9fafb; --input-border:#d1d5db; --shadow:0 2px 8px rgba(0,0,0,0.05); }
+html,body { min-height:100%; font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text); display:flex; align-items:center; justify-content:center; padding:20px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:40px; width:500px; max-width:100%; box-shadow:var(--shadow); }
+.card h1 { font-size:22px; margin-bottom:4px; }
+.card .desc { color:var(--text-muted); font-size:13px; margin-bottom:24px; }
+.card label { display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px; margin-top:14px; }
+.card input, .card select, .card textarea { width:100%; padding:14px 18px; border-radius:var(--radius); background:var(--input-bg); border:1px solid var(--input-border); color:var(--text); font-size:13px; outline:none; font-family:'Poppins',sans-serif; transition:border-color .25s ease,box-shadow .25s ease; }
+.card input:focus, .card select:focus, .card textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(34,211,238,0.12); }
+.card select { padding:10px 14px; }
+.card textarea { min-height:70px; resize:vertical; }
+.card button { width:100%; padding:14px; border-radius:var(--radius); border:none; background:var(--accent); color:#000; font-size:14px; font-weight:700; cursor:pointer; font-family:'Poppins',sans-serif; transition:all .25s ease; margin-top:20px; }
+.card button:hover { opacity:.85; transform:translateY(-1px); box-shadow:0 4px 14px rgba(34,211,238,0.3); }
+.card .msg { font-size:12px; margin-top:10px; }
+.card .msg.msg-error { color:#ef4444; }
+.card .msg.msg-success { color:#22c55e; }
+.card .link { text-align:center; margin-top:16px; font-size:12px; color:var(--text-muted); }
+.card .link a { color:var(--accent); text-decoration:none; }
+.card .link a:hover { text-decoration:underline; }

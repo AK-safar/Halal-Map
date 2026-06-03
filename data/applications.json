@@ -1,0 +1,42 @@
+[
+    {
+        "id": "app_1780145551_16d2d392",
+        "jobId": "job_1779868632_27838876",
+        "jobTitle": "Photographer",
+        "businessId": "ubiz_1779694681_a58a1eda",
+        "businessOwnerEmail": "bizowner@example.com",
+        "applicantUserId": "user_1779694655_a9885711",
+        "applicantName": "Akram Safar",
+        "applicantEmail": "akram_safar@yahoo.com",
+        "applicantPhone": "+491785938799",
+        "applicantCity": "Hannover",
+        "applicantJobTitle": "",
+        "yearsExperience": "15",
+        "skills": "d",
+        "coverMessage": "d",
+        "cvFilePath": "media\/cvs\/cv_1780145551_0ac6fce7.png",
+        "portfolioUrl": "www.akramsafar.de",
+        "status": "new",
+        "submittedAt": "2026-05-30T12:52:31+00:00"
+    },
+    {
+        "id": "app_1780397878_8f3a49ae",
+        "jobId": "job_1779868632_27838876",
+        "jobTitle": "Videography",
+        "businessId": "ubiz_1779694681_a58a1eda",
+        "businessOwnerEmail": "bizowner@example.com",
+        "applicantUserId": "admin_default",
+        "applicantName": "Akram Safar2",
+        "applicantEmail": "akram_safar@yahoo.com",
+        "applicantPhone": "+491785938799",
+        "applicantCity": "Hannover",
+        "applicantJobTitle": "",
+        "yearsExperience": "15",
+        "skills": "hi",
+        "coverMessage": "",
+        "cvFilePath": "",
+        "portfolioUrl": "",
+        "status": "new",
+        "submittedAt": "2026-06-02T10:57:58+00:00"
+    }
+]

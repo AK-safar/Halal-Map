@@ -1,0 +1,10 @@
+# Deny direct PHP execution in upload directories
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# Disable server-side includes
+Options -Includes
+
+# Prevent directory listing
+Options -Indexes

@@ -1,0 +1,383 @@
+{
+    "biz_1779892422_aaa626e0": {
+        "business_id": "biz_1779892422_aaa626e0",
+        "total_score": 5,
+        "total_active_questions": 10,
+        "correct_count": 10,
+        "halal_badge": {
+            "label": "Non-Compliant",
+            "key": "non_compliant",
+            "color": "non_compliant",
+            "overridden": true
+        },
+        "reward_count": 5,
+        "details": [
+            {
+                "question_id": "hcq_1",
+                "question_text": "Does your business sell, serve, or distribute any products or services that contain pork or pork-derived ingredients?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_2",
+                "question_text": "Does your business sell, serve, or promote alcoholic beverages or alcohol-related products\/services?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_3",
+                "question_text": "Does your business offer or facilitate gambling, betting, or lottery-related services (directly or indirectly)?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_4",
+                "question_text": "Does your business provide interest-based financial services or deal with riba-based transactions?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_5",
+                "question_text": "Does your business distribute or promote media, marketing, or content that includes inappropriate, immoral, or non-ethical material?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_6",
+                "question_text": "Do any of your products (cosmetics, food, supplements, or services) contain non-halal animal derivatives or alcohol-based ingredients?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_7",
+                "question_text": "Does your business engage in fraudulent, misleading, or unethical commercial practices?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_8",
+                "question_text": "Are your suppliers or partners involved in prohibited goods or services (such as alcohol, pork, or gambling-related industries)?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_9",
+                "question_text": "Does your business provide services or products that conflict with general halal ethical principles or Islamic values?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_10",
+                "question_text": "Are there any known operational areas in your business that may require further halal compliance review?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            }
+        ],
+        "business_name": "ATIB"
+    },
+    "biz_1779727133_1a2903ee": {
+        "business_id": "biz_1779727133_1a2903ee",
+        "total_score": 2,
+        "total_active_questions": 10,
+        "correct_count": 4,
+        "halal_badge": {
+            "label": "Partial Compliance",
+            "key": "partial",
+            "color": "orange"
+        },
+        "reward_count": 4,
+        "details": [
+            {
+                "question_id": "hcq_1",
+                "question_text": "Does your business sell, serve, or distribute any products or services that contain pork or pork-derived ingredients?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_2",
+                "question_text": "Does your business sell, serve, or promote alcoholic beverages or alcohol-related products\/services?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_3",
+                "question_text": "Does your business offer or facilitate gambling, betting, or lottery-related services (directly or indirectly)?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_4",
+                "question_text": "Does your business provide interest-based financial services or deal with riba-based transactions?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_5",
+                "question_text": "Does your business distribute or promote media, marketing, or content that includes inappropriate, immoral, or non-ethical material?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_6",
+                "question_text": "Do any of your products (cosmetics, food, supplements, or services) contain non-halal animal derivatives or alcohol-based ingredients?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_7",
+                "question_text": "Does your business engage in fraudulent, misleading, or unethical commercial practices?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_8",
+                "question_text": "Are your suppliers or partners involved in prohibited goods or services (such as alcohol, pork, or gambling-related industries)?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_9",
+                "question_text": "Does your business provide services or products that conflict with general halal ethical principles or Islamic values?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_10",
+                "question_text": "Are there any known operational areas in your business that may require further halal compliance review?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            }
+        ],
+        "business_name": "DamnDog"
+    },
+    "biz_1779730940_dd86b497": {
+        "business_id": "biz_1779730940_dd86b497",
+        "total_score": 0.5,
+        "total_active_questions": 10,
+        "correct_count": 1,
+        "halal_badge": {
+            "label": "Non-Compliant",
+            "key": "non_compliant",
+            "color": "red"
+        },
+        "reward_count": 1,
+        "details": [
+            {
+                "question_id": "hcq_1",
+                "question_text": "Does your business sell, serve, or distribute any products or services that contain pork or pork-derived ingredients?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_2",
+                "question_text": "Does your business sell, serve, or promote alcoholic beverages or alcohol-related products\/services?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_3",
+                "question_text": "Does your business offer or facilitate gambling, betting, or lottery-related services (directly or indirectly)?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_4",
+                "question_text": "Does your business provide interest-based financial services or deal with riba-based transactions?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_5",
+                "question_text": "Does your business distribute or promote media, marketing, or content that includes inappropriate, immoral, or non-ethical material?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_6",
+                "question_text": "Do any of your products (cosmetics, food, supplements, or services) contain non-halal animal derivatives or alcohol-based ingredients?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_7",
+                "question_text": "Does your business engage in fraudulent, misleading, or unethical commercial practices?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_8",
+                "question_text": "Are your suppliers or partners involved in prohibited goods or services (such as alcohol, pork, or gambling-related industries)?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_9",
+                "question_text": "Does your business provide services or products that conflict with general halal ethical principles or Islamic values?",
+                "answer": "",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_10",
+                "question_text": "Are there any known operational areas in your business that may require further halal compliance review?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            }
+        ],
+        "business_name": "A Salon"
+    },
+    "ubiz_1779694681_a58a1eda": {
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "total_score": 3.5,
+        "total_active_questions": 10,
+        "correct_count": 7,
+        "halal_badge": {
+            "label": "Mostly Halal Compliant",
+            "key": "mostly_halal",
+            "color": "yellow"
+        },
+        "reward_count": 5,
+        "details": [
+            {
+                "question_id": "hcq_1",
+                "question_text": "Does your business sell, serve, or distribute any products or services that contain pork or pork-derived ingredients?",
+                "answer": "yes",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_2",
+                "question_text": "Does your business sell, serve, or promote alcoholic beverages or alcohol-related products\/services?",
+                "answer": "yes",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_3",
+                "question_text": "Does your business offer or facilitate gambling, betting, or lottery-related services (directly or indirectly)?",
+                "answer": "yes",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": false
+            },
+            {
+                "question_id": "hcq_4",
+                "question_text": "Does your business provide interest-based financial services or deal with riba-based transactions?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_5",
+                "question_text": "Does your business distribute or promote media, marketing, or content that includes inappropriate, immoral, or non-ethical material?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_6",
+                "question_text": "Do any of your products (cosmetics, food, supplements, or services) contain non-halal animal derivatives or alcohol-based ingredients?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_7",
+                "question_text": "Does your business engage in fraudulent, misleading, or unethical commercial practices?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_8",
+                "question_text": "Are your suppliers or partners involved in prohibited goods or services (such as alcohol, pork, or gambling-related industries)?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_9",
+                "question_text": "Does your business provide services or products that conflict with general halal ethical principles or Islamic values?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            },
+            {
+                "question_id": "hcq_10",
+                "question_text": "Are there any known operational areas in your business that may require further halal compliance review?",
+                "answer": "no",
+                "explanation": "",
+                "positive_answer": "no",
+                "correct": true
+            }
+        ],
+        "business_name": "Akram Safar Plus"
+    }
+}

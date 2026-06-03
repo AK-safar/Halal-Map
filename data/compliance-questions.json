@@ -1,0 +1,112 @@
+[
+    {
+        "id": "hcq_1",
+        "question_text": "Does your business sell, serve, or distribute any products or services that contain pork or pork-derived ingredients?",
+        "description": "This includes food, beverages, cosmetics, or any other products containing pork, bacon, gelatin, or other porcine derivatives.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 1,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_2",
+        "question_text": "Does your business sell, serve, or promote alcoholic beverages or alcohol-related products\/services?",
+        "description": "Includes serving alcohol on premises, selling alcohol, or promoting alcohol-related events or products.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 2,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_3",
+        "question_text": "Does your business offer or facilitate gambling, betting, or lottery-related services (directly or indirectly)?",
+        "description": "This covers casinos, betting shops, online gambling platforms, lottery sales, or any services supporting gambling activities.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 3,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_4",
+        "question_text": "Does your business provide interest-based financial services or deal with riba-based transactions?",
+        "description": "Includes loans with interest, credit cards with interest charges, conventional banking, or any riba-based financial products.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 4,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_5",
+        "question_text": "Does your business distribute or promote media, marketing, or content that includes inappropriate, immoral, or non-ethical material?",
+        "description": "Covers advertising, social media content, publications, or any marketing material with content conflicting with Islamic values.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 5,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_6",
+        "question_text": "Do any of your products (cosmetics, food, supplements, or services) contain non-halal animal derivatives or alcohol-based ingredients?",
+        "description": "Includes hidden animal derivatives in cosmetics, alcohol in perfumes, non-halal gelatin in supplements, etc.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 6,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_7",
+        "question_text": "Does your business engage in fraudulent, misleading, or unethical commercial practices?",
+        "description": "Includes false advertising, price manipulation, hidden fees, deceptive labeling, or any unethical business conduct.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 7,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_8",
+        "question_text": "Are your suppliers or partners involved in prohibited goods or services (such as alcohol, pork, or gambling-related industries)?",
+        "description": "Covers upstream supply chain — suppliers, manufacturers, distributors, or business partners dealing with haram activities.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 8,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_9",
+        "question_text": "Does your business provide services or products that conflict with general halal ethical principles or Islamic values?",
+        "description": "Broad catch-all for any products\/services not covered above that may conflict with Islamic ethical guidelines.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 9,
+        "category": "halal_compliance"
+    },
+    {
+        "id": "hcq_10",
+        "question_text": "Are there any known operational areas in your business that may require further halal compliance review?",
+        "description": "Self-assessment opportunity to flag areas needing deeper halal compliance evaluation.",
+        "positive_answer": "no",
+        "weight": 1,
+        "is_required": true,
+        "is_active": true,
+        "sort_order": 10,
+        "category": "halal_compliance"
+    }
+]

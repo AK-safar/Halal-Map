@@ -1,0 +1,39 @@
+[
+    {
+        "id": "ad_1780050521_cd55fdc8",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "title": "Media",
+        "description": "We are offer Photography course Session for any beginners who would like to join the photography career, our course will be holds by the month of july please register to reserve a place",
+        "shortDescription": "Photography Summer Course",
+        "bannerImageUrl": "media\/ads\/banner_1780307156_e82d0707.png",
+        "companyLogoUrl": "media\/ads\/logo_1780307156_d76480a4.webp",
+        "ctaText": "Book Your session",
+        "ctaLink": "www.akramsafar.de",
+        "expirationDate": "2026-07-01",
+        "targetCities": [
+            "Hannover"
+        ],
+        "targetCategories": [
+            "media_marketing"
+        ],
+        "targetSubcategories": [
+            "Photography"
+        ],
+        "startDate": "2026-05-28",
+        "endDate": "2026-07-01",
+        "priority": 1,
+        "isSponsored": true,
+        "status": "active",
+        "businessName": "Akram safar plus",
+        "category": "media_marketing",
+        "subcategory": "Photography",
+        "city": "Hannover",
+        "state": "Niedersachsen",
+        "image": "",
+        "website": "www.akramsafar.de",
+        "phone": "+491785938799",
+        "color": "#06b6d4",
+        "_adreq_id": "adreq_1780047613_99419602",
+        "created_at": "2026-05-29T09:40:13+00:00"
+    }
+]

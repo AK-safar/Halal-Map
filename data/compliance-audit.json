@@ -1,0 +1,22 @@
+[
+    {
+        "id": "aud_1780308301_ef5876",
+        "business_id": "biz_1779892422_aaa626e0",
+        "user_id": "admin_default",
+        "user_name": "Akram Safar",
+        "action": "answers_updated",
+        "previous_count": 10,
+        "new_count": 10,
+        "created_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "override_1780474024_771a24",
+        "business_id": "biz_1779892422_aaa626e0",
+        "user_id": "admin",
+        "user_name": "Akram Safar",
+        "action": "badge_overridden",
+        "badge_key": "non_compliant",
+        "badge_label": "Non-Compliant",
+        "created_at": "2026-06-03T08:07:04+00:00"
+    }
+]

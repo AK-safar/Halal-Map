@@ -1,0 +1,7 @@
+:root {
+  --page-max-width: 1200px;
+}
+
+.is-hidden {
+  display: none;
+}

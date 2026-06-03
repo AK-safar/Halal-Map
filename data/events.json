@@ -1,0 +1,40 @@
+[
+    {
+        "id": "evt_1779871909_003942c4",
+        "business_id": null,
+        "created_by_user_id": 1,
+        "title": "Local Meet Up",
+        "organizer": "Muslim Business",
+        "description": "Local Meetup for Muslim Business is a community-focused initiative designed to connect Muslim entrepreneurs, self-employed individuals (Selbstständige), and those aspiring to start their own businesses. It serves as a local networking space where brothers and sisters can meet, exchange experiences, share practical knowledge, and support each other in building sustainable and ethical businesses.\n\nThe goal is to strengthen collaboration within the community by highlighting real business opportunities, encouraging entrepreneurship, and creating a supportive environment for growth. Whether you are already running a business or just starting your journey, Local Meetup offers a place to learn, connect, and grow together.lavesstrasse 71",
+        "category": "islamic_orgs",
+        "subcategory": "Charities",
+        "website": "https:\/\/www.muslimbusiness.de",
+        "contactEmail": "akram_safar@yahoo.com",
+        "phone": "01785938799",
+        "street": "",
+        "house_number": "",
+        "postal_code": "30159",
+        "city": "Hannover",
+        "state": "Niedersachsen",
+        "country": "Germany",
+        "address": "lavesstrasse 71",
+        "latitude": 52.3735435,
+        "longitude": 9.7489573,
+        "startDate": "2026-06-01",
+        "endDate": "2026-06-07",
+        "startTime": "12:51",
+        "endTime": "14:51",
+        "status": "active",
+        "thumbnail_image_url": "media\/events\/evt_1780309568_1a35f5ee.jpg",
+        "logo": "media\/events\/evt_1780309568_f045e52b.jpg",
+        "photos": [
+            "media\/events\/evt_1780309600_7e03bb43.jpg",
+            "media\/events\/evt_1780309600_c2406b91.jpg"
+        ],
+        "video_url": "https:\/\/www.youtube.com\/watch?v=3w4tBkOaUYw",
+        "qualified": true,
+        "featured": true,
+        "created_at": "2026-05-27T08:51:49+00:00",
+        "event_access_type": "free"
+    }
+]

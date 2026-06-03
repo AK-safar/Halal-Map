@@ -1,0 +1,87 @@
+/**
+ * Email verification page styles
+ */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.verify-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.verify-card .icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verify-card .icon-success {
+  background: rgba(34,197,94,0.12);
+  color: var(--green);
+}
+
+.verify-card .icon-error {
+  background: rgba(239,68,68,0.12);
+  color: var(--red);
+}
+
+.verify-card h1 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.verify-card p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.verify-card .btn {
+  width: auto;
+  display: inline-flex;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.verify-card #resend-btn.hidden {
+  display: none;
+}
+
+.verify-card .btn-margin-top {
+  margin-top: 8px;
+}

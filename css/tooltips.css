@@ -1,0 +1,209 @@
+/**
+ * Unified Tooltip System for A+ Studios
+ * Provides consistent, translatable tooltips across all pages
+ * Default language: German (de)
+ * Translation key: data-i18n-title
+ */
+
+/* Base tooltip styles */
+[data-i18n-title],
+[data-tooltip] {
+  position: relative;
+}
+
+/* Tooltip pseudo-element */
+[data-i18n-title]:hover::after,
+[data-tooltip]:hover::after {
+  content: attr(data-i18n-title) attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  animation: tooltipFadeIn 0.2s ease forwards;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+/* Tooltip arrow */
+[data-i18n-title]:hover::before,
+[data-tooltip]:hover::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  animation: tooltipFadeIn 0.2s ease forwards;
+  margin-bottom: -2px;
+}
+
+/* Right-aligned tooltip variant */
+[data-i18n-title][data-tooltip-pos="right"]:hover::after,
+[data-tooltip][data-tooltip-pos="right"]:hover::after {
+  bottom: auto;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+  margin-bottom: 0;
+}
+
+[data-i18n-title][data-tooltip-pos="right"]:hover::before,
+[data-tooltip][data-tooltip-pos="right"]:hover::before {
+  bottom: auto;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: rgba(0, 0, 0, 0.9);
+  margin-left: -2px;
+  margin-bottom: 0;
+}
+
+/* Left-aligned tooltip variant */
+[data-i18n-title][data-tooltip-pos="left"]:hover::after,
+[data-tooltip][data-tooltip-pos="left"]:hover::after {
+  bottom: auto;
+  right: 100%;
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 8px;
+  margin-bottom: 0;
+}
+
+[data-i18n-title][data-tooltip-pos="left"]:hover::before,
+[data-tooltip][data-tooltip-pos="left"]:hover::before {
+  bottom: auto;
+  right: 100%;
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-left-color: rgba(0, 0, 0, 0.9);
+  margin-right: -2px;
+  margin-bottom: 0;
+}
+
+/* Bottom-aligned tooltip variant */
+[data-i18n-title][data-tooltip-pos="bottom"]:hover::after,
+[data-tooltip][data-tooltip-pos="bottom"]:hover::after {
+  bottom: auto;
+  top: 100%;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+[data-i18n-title][data-tooltip-pos="bottom"]:hover::before,
+[data-tooltip][data-tooltip-pos="bottom"]:hover::before {
+  bottom: auto;
+  top: 100%;
+  border: 5px solid transparent;
+  border-bottom-color: rgba(0, 0, 0, 0.9);
+  margin-top: -2px;
+  margin-bottom: 0;
+}
+
+/* Animation */
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Right position animation */
+[data-i18n-title][data-tooltip-pos="right"]:hover::after,
+[data-tooltip][data-tooltip-pos="right"]:hover::after {
+  animation: tooltipFadeInRight 0.2s ease forwards;
+}
+
+@keyframes tooltipFadeInRight {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Left position animation */
+[data-i18n-title][data-tooltip-pos="left"]:hover::after,
+[data-tooltip][data-tooltip-pos="left"]:hover::after {
+  animation: tooltipFadeInLeft 0.2s ease forwards;
+}
+
+@keyframes tooltipFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Bottom position animation */
+[data-i18n-title][data-tooltip-pos="bottom"]:hover::after,
+[data-tooltip][data-tooltip-pos="bottom"]:hover::after {
+  animation: tooltipFadeInBottom 0.2s ease forwards;
+}
+
+@keyframes tooltipFadeInBottom {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Delayed tooltip (for buttons that might be clicked) */
+[data-i18n-title][data-tooltip-delay]:hover::after,
+[data-tooltip][data-tooltip-delay]:hover::after,
+[data-i18n-title][data-tooltip-delay]:hover::before,
+[data-tooltip][data-tooltip-delay]:hover::before {
+  animation-delay: 0.3s;
+}
+
+/* Mobile: Disable tooltips on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  [data-i18n-title]:hover::after,
+  [data-tooltip]:hover::after,
+  [data-i18n-title]:hover::before,
+  [data-tooltip]:hover::before {
+    display: none;
+  }
+}
+
+/* Tooltip for disabled elements */
+[disabled][data-i18n-title]:hover::after,
+[disabled][data-tooltip]:hover::after {
+  background: rgba(60, 60, 60, 0.9);
+  border-color: rgba(100, 100, 100, 0.3);
+}

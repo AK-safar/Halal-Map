@@ -1,0 +1,99 @@
+/* ===== Shared Public Page Styles ===== */
+body {
+  margin: 0;
+  background: var(--bg, #0f0f13);
+  color: var(--text-primary, #e8e8ed);
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:root { --bg: #0f0f13; --text-primary: #e8e8ed; --text-secondary: #9898a8; --accent: #06b6d4; --glass-border: #2a2a38; --green: #22c55e; --gold: #f59e0b; }
+[data-theme="light"] { --bg: #f1f5f9; --text-primary: #0f172a; --text-secondary: #475569; --accent: #0891b2; --glass-border: #e2e8f0; }
+.required-star { color: #ef4444; }
+
+/* ===== Über uns (about.html) ===== */
+.about-section { margin-bottom: 2.5rem; }
+.about-section h2 { font-size: 1.3rem; margin: 0 0 0.75rem; color: var(--accent); }
+.about-section p { color: var(--text-secondary); line-height: 1.8; margin: 0; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+.about-card { border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.25rem; background: color-mix(in srgb, var(--bg) 98%, var(--accent)); }
+.about-card svg { color: var(--accent); width: 24px; height: 24px; margin-bottom: 0.5rem; }
+.about-card h3 { font-size: 1rem; margin: 0 0 0.4rem; }
+.about-card p { font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.6; }
+@media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+.about-values { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.about-values li { padding: 0.75rem 1rem; border: 1px solid var(--glass-border); border-radius: 10px; font-size: 0.9rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem; }
+.about-values li svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+@media (max-width: 600px) { .about-values { grid-template-columns: 1fr; } }
+
+/* ===== Kontakt (contact.html) ===== */
+.contact-form { max-width: 560px; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.35rem; color: var(--text-secondary); }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--glass-border); border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 95%, var(--accent));
+  color: var(--text-primary); font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+  outline: none; transition: border-color 0.2s; box-sizing: border-box;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+.form-group textarea { min-height: 120px; resize: vertical; }
+.form-group .field-error { font-size: 0.78rem; color: #ef4444; margin-top: 0.25rem; display: none; }
+.form-group.has-error input,
+.form-group.has-error textarea { border-color: #ef4444; }
+.form-group.has-error .field-error { display: block; }
+.submit-btn {
+  padding: 0.75rem 2rem; border: none; border-radius: 10px; background: var(--accent);
+  color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; transition: opacity 0.2s;
+}
+.submit-btn:hover { opacity: 0.85; }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.contact-success { display: none; padding: 1rem 1.25rem; border: 1px solid #22c55e; border-radius: 10px; color: #22c55e; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.contact-success.show { display: block; }
+.contact-info { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--glass-border); }
+.contact-info p { color: var(--text-secondary); font-size: 0.85rem; margin: 0.3rem 0; }
+.contact-info a { color: var(--accent); text-decoration: none; }
+.contact-info a:hover { text-decoration: underline; }
+
+/* ===== Halal+ Premium (pricing.html) ===== */
+.pricing-intro { color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; }
+.pricing-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; }
+@media (max-width: 700px) { .pricing-cards { grid-template-columns: 1fr; } }
+.pricing-card { border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.75rem; background: color-mix(in srgb, var(--bg) 98%, var(--accent)); position: relative; }
+.pricing-card.featured { border-color: var(--accent); }
+.pricing-card.featured::before { content: 'Empfohlen'; position: absolute; top: -0.6rem; right: 1rem; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.75rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.pricing-card h2 { font-size: 1.3rem; margin: 0 0 0.3rem; }
+.pricing-card .price { font-size: 2rem; font-weight: 800; color: var(--accent); margin: 0.5rem 0; }
+.pricing-card .price small { font-size: 0.85rem; font-weight: 400; color: var(--text-secondary); }
+.pricing-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; margin: 0.5rem 0 1rem; }
+.pricing-card ul { list-style: none; padding: 0; margin: 0; }
+.pricing-card ul li { padding: 0.45rem 0; font-size: 0.85rem; color: var(--text-primary); display: flex; align-items: flex-start; gap: 0.5rem; }
+.pricing-card ul li svg { width: 16px; height: 16px; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+.criteria-section { margin-bottom: 2rem; }
+.criteria-section h2 { font-size: 1.2rem; margin: 0 0 1rem; color: var(--accent); }
+.criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+@media (max-width: 600px) { .criteria-grid { grid-template-columns: 1fr; } }
+.criteria-item { padding: 1rem 1.25rem; border: 1px solid var(--glass-border); border-radius: 12px; background: color-mix(in srgb, var(--bg) 98%, var(--accent)); }
+.criteria-item .star-rating { display: flex; align-items: center; gap: 2px; margin-bottom: 0.35rem; }
+.criteria-item .star-rating svg { width: 14px; height: 14px; }
+.criteria-item .star-rating .filled { color: var(--gold); }
+.criteria-item .star-rating .empty { color: var(--glass-border); }
+.criteria-item h4 { margin: 0 0 0.25rem; font-size: 0.9rem; }
+.criteria-item p { margin: 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+.plus-explanation { border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.5rem; background: color-mix(in srgb, var(--bg) 96%, var(--accent)); margin-bottom: 2rem; }
+.plus-explanation h3 { margin: 0 0 0.5rem; color: var(--accent); }
+.plus-explanation p { margin: 0; color: var(--text-secondary); line-height: 1.8; font-size: 0.9rem; }
+
+/* ===== FAQ (faq.html) ===== */
+.faq-item { margin-bottom: 0.5rem; border: 1px solid var(--glass-border); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--bg) 98%, var(--accent)); }
+.faq-question { width: 100%; padding: 1rem 1.25rem; background: none; border: none; color: var(--text-primary); font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.faq-question:hover { background: color-mix(in srgb, var(--bg) 90%, var(--accent)); }
+.faq-question .faq-icon { width: 14px; height: 14px; flex-shrink: 0; transition: transform 0.25s ease; color: var(--accent); }
+.faq-item.open .faq-question .faq-icon { transform: rotate(180deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-answer-inner { padding: 0 1.25rem 1rem; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+.faq-answer-inner strong { color: var(--accent); }

@@ -1,0 +1,50 @@
+[
+    {
+        "id": "rev_1780051845_3319fbff",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "user_id": "admin_default",
+        "user_name": "Akram Safar",
+        "rating": 5,
+        "comment": "test",
+        "status": "approved",
+        "read_by_business": true,
+        "read_by_admin": false,
+        "created_at": "2026-05-29T10:50:45+00:00"
+    },
+    {
+        "id": "rev_1780136439_3bbe8a4c",
+        "business_id": "evt_1780136348_08b8bae6",
+        "user_id": "admin_default",
+        "user_name": "Akram Safar",
+        "rating": 5,
+        "comment": "dd",
+        "status": "approved",
+        "read_by_business": false,
+        "read_by_admin": false,
+        "created_at": "2026-05-30T10:20:39+00:00"
+    },
+    {
+        "id": "rev_1780142459_4f4749ed",
+        "business_id": "evt_1780136348_08b8bae6",
+        "user_id": "user_1779694680_5550d967",
+        "user_name": "Akram Safar",
+        "rating": 5,
+        "comment": "a",
+        "status": "approved",
+        "read_by_business": false,
+        "read_by_admin": false,
+        "created_at": "2026-05-30T12:00:59+00:00"
+    },
+    {
+        "id": "rev_1780204784_280d671e",
+        "business_id": "evt_1780136348_08b8bae6",
+        "user_id": "user_1779694655_a9885711",
+        "user_name": "User Safar",
+        "rating": 5,
+        "comment": "User",
+        "status": "approved",
+        "read_by_business": false,
+        "read_by_admin": false,
+        "created_at": "2026-05-31T05:19:44+00:00"
+    }
+]

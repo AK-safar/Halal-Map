@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: halal-map
+    runtime: php
+    plan: free
+    buildCommand: ""
+    startCommand: apache2-start
+    envVars:
+      - key: IDENTITY_SALT
+        generateValue: true
+      - key: APP_ENV
+        value: production
+    healthCheckPath: /health-check.php

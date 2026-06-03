@@ -1,0 +1,362 @@
+[
+    {
+        "id": "ca_1779784911_bbcbc201",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_1",
+        "answer": "yes",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_24023953",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_2",
+        "answer": "yes",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_9864100f",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_3",
+        "answer": "yes",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_8b461cf6",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_4",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_c0273563",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_5",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_2d7df382",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_6",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_4b2d23dc",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_7",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_0ebfe505",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_8",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_a2d207ee",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_9",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1779784911_99cf5eac",
+        "business_id": "ubiz_1779694681_a58a1eda",
+        "question_id": "hcq_10",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-05-26T08:41:51+00:00",
+        "updated_at": "2026-05-26T08:41:51+00:00"
+    },
+    {
+        "id": "ca_1780301759_3a60579d",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_1",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_41dab642",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_2",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_66b95065",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_3",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_a9dc4293",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_4",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_553933bd",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_5",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_f0daf931",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_6",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_c2f43ec7",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_7",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_74859e27",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_8",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_ec3a564c",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_9",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780301759_3b53bdf2",
+        "business_id": "biz_1779730940_dd86b497",
+        "question_id": "hcq_10",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T08:15:59+00:00",
+        "updated_at": "2026-06-01T08:15:59+00:00"
+    },
+    {
+        "id": "ca_1780303452_abe5269e",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_1",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_33db2b81",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_2",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_db57f8ac",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_3",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_1cc86240",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_4",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_652ad462",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_5",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_e2507e05",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_6",
+        "answer": "",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_45ceca9b",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_7",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_86bd613b",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_8",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_107a43c1",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_9",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780303452_247c7dc7",
+        "business_id": "biz_1779727133_1a2903ee",
+        "question_id": "hcq_10",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T08:44:12+00:00",
+        "updated_at": "2026-06-01T08:44:12+00:00"
+    },
+    {
+        "id": "ca_1780308301_a836e110",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_1",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_42d79572",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_2",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_30f91c61",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_3",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_a0dd4b74",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_4",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_ea541ff1",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_5",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_c9effcb7",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_6",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_e47f9b55",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_7",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_1beebd2a",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_8",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_2e82222d",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_9",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    },
+    {
+        "id": "ca_1780308301_3d95ff7e",
+        "business_id": "biz_1779892422_aaa626e0",
+        "question_id": "hcq_10",
+        "answer": "no",
+        "explanation": "",
+        "created_at": "2026-06-01T10:05:01+00:00",
+        "updated_at": "2026-06-01T10:05:01+00:00"
+    }
+]

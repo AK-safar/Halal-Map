@@ -1,0 +1,20 @@
+[
+    {
+        "id": "job_1779868632_27838876",
+        "businessId": "ubiz_1779694681_a58a1eda",
+        "businessName": "Akram Safar Plus",
+        "title": "Videography",
+        "description": "We are looking for a Videographer female and we will be holding an event on this mount the payment will be paid after 2 weeks of the event",
+        "employmentType": "full-time",
+        "location": "hannover",
+        "category": "media_marketing",
+        "status": "active",
+        "featured": true,
+        "submittedBy": "admin",
+        "businessOwnerEmail": "bizowner@example.com",
+        "createdAt": "2026-05-27T07:57:12+00:00",
+        "subcategory": "Videography",
+        "state": "Niedersachsen",
+        "city": "Hannover"
+    }
+]

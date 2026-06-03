@@ -1,0 +1,22 @@
+php_value upload_max_filesize 80M
+php_value post_max_size 80M
+php_value max_execution_time 120
+php_value max_input_time 120
+
+# Block sensitive files
+<FilesMatch "\.(db|sqlite|md|log|json)$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.env|composer\.json|package\.json|render\.yaml$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "data/">
+  Require all denied
+</FilesMatch>
+
+# Allow the health check
+<Files "health-check.php">
+  Require all granted
+</Files>

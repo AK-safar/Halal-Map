@@ -1,0 +1,2285 @@
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; }
+#halal-map-root { width: 100%; height: 100%; position: relative; }
+#halal-map-root *, #halal-map-root *::before, #halal-map-root *::after { box-sizing: border-box; }
+#halal-map-root #map { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+:root {
+  --glass-bg: rgba(17, 24, 39, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --input-bg: #111827;
+  --input-border: #4b5563;
+  --input-text: #f9fafb;
+  --input-placeholder: #9ca3af;
+  --dropdown-option-bg: #111827;
+  --dropdown-option-hover: #1f2937;
+  --shadow: 0 8px 32px rgba(0,0,0,0.45);
+  --scrollbar-bg: rgba(255,255,255,0.05);
+  --scrollbar-thumb: rgba(255,255,255,0.15);
+  --accent: #22d3ee;
+  --marker-shadow: rgba(0,0,0,0.35);
+  --btn-bg: #1f2937;
+  --btn-border: #374151;
+  --btn-text: #f9fafb;
+  --section-bg: #1f2937;
+  --section-border: #374151;
+  --btn-hover-border: rgba(6, 182, 212, 0.45);
+  --btn-hover-text: #ecfeff;
+  --badge-bg: rgba(6, 182, 212, 0.2);
+  --badge-text: #06b6d4;
+  --badge-border: rgba(6, 182, 212, 0.35);
+  --halal-box-bg: rgba(6, 182, 212, 0.08);
+  --halal-box-border: rgba(6, 182, 212, 0.2);
+  --feedback-star-empty: rgba(255, 255, 255, 0.15);
+  --prayer-hover: rgba(255, 255, 255, 0.02);
+  --pin-body: #1f2937;
+  --pin-shadow: rgba(0,0,0,0.35);
+  --pin-glow: rgba(255,255,255,0.15);
+  --pin-icon-bg: rgba(255,255,255,0.15);
+  --pin-icon-color: #f9fafb;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --btn-primary-bg: #f9fafb;
+  --btn-primary-text: #111827;
+}
+
+[data-theme="light"] {
+  --glass-bg: rgba(241, 243, 245, 0.96);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --input-bg: #f3f4f6;
+  --input-border: #d1d5db;
+  --input-text: #1f2937;
+  --input-placeholder: #9ca3af;
+  --dropdown-option-bg: #f3f4f6;
+  --dropdown-option-hover: #e5e7eb;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  --scrollbar-bg: rgba(0,0,0,0.04);
+  --scrollbar-thumb: rgba(0,0,0,0.1);
+  --marker-shadow: rgba(0,0,0,0.1);
+  --btn-bg: #e5e7eb;
+  --btn-border: #d1d5db;
+  --btn-text: #4b5563;
+  --section-bg: #e5e7eb;
+  --section-border: #d1d5db;
+  --btn-hover-border: rgba(6, 182, 212, 0.5);
+  --btn-hover-text: #0891b2;
+  --badge-bg: rgba(6, 182, 212, 0.35);
+  --badge-text: #0891b2;
+  --badge-border: rgba(6, 182, 212, 0.5);
+  --btn-primary-bg: #6b7280;
+  --btn-primary-text: #ffffff;
+  --halal-box-bg: rgba(6, 182, 212, 0.06);
+  --halal-box-border: rgba(6, 182, 212, 0.25);
+  --feedback-star-empty: rgba(0, 0, 0, 0.1);
+  --prayer-hover: rgba(0, 0, 0, 0.02);
+  --pin-body: #d1d5db;
+  --pin-shadow: rgba(0,0,0,0.1);
+  --pin-glow: rgba(0,0,0,0.08);
+  --pin-icon-bg: rgba(255,255,255,0.5);
+  --pin-icon-color: #4b5563;
+}
+
+#halal-map-root .glass {
+  background: var(--btn-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--btn-border);
+  box-shadow: var(--shadow);
+  color: var(--text-primary);
+}
+
+/* Location Popup Styles */
+.loc-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.loc-popup-modal {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px 28px 24px;
+  max-width: 380px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 16px 60px rgba(0,0,0,0.4);
+  text-align: center;
+}
+.loc-popup-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.loc-popup-header span {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.loc-popup-icon {
+  color: var(--accent);
+}
+.loc-popup-body p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+.loc-popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.loc-popup-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.loc-popup-btn:hover { opacity: 0.85; }
+.loc-popup-btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.loc-popup-btn-secondary {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+}
+.loc-popup-inline-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.loc-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+.loc-popup-close:hover {
+  color: var(--text-primary);
+}
+
+/* ============= Hamburger Menu ============= */
+#hm-backdrop {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+#hm-backdrop.open { opacity: 1; pointer-events: auto; }
+
+#hm-drawer {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: min(320px, 82vw);
+  z-index: 41;
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-right: 1px solid var(--glass-border);
+  box-shadow: 4px 0 32px rgba(0,0,0,0.4);
+  display: flex; flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#hm-drawer.open { transform: translateX(0); }
+
+#hm-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 14px 14px 18px;
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+#hm-user-info {
+  flex: 1; display: flex; align-items: center; gap: 10px;
+  min-width: 0;
+}
+.hm-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--section-bg);
+  border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); flex-shrink: 0; overflow: hidden;
+}
+.hm-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+#hm-user-details {
+  display: flex; flex-direction: column; min-width: 0;
+}
+#hm-user-name {
+  font-size: 13px; font-weight: 700; color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#hm-user-role {
+  font-size: 10px; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+#hm-close-btn { flex-shrink: 0; }
+
+#hm-body {
+  flex: 1; overflow-y: auto; padding: 8px 0 4px;
+}
+#hm-body::-webkit-scrollbar { width: 4px; }
+#hm-body::-webkit-scrollbar-track { background: transparent; }
+#hm-body::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+
+#hm-nav { display: flex; flex-direction: column; }
+
+.hm-section { padding: 4px 0; }
+.hm-section + .hm-section { border-top: 1px solid var(--glass-border); margin-top: 4px; padding-top: 8px; }
+.hm-section-title {
+  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--text-secondary);
+  padding: 6px 18px 6px; opacity: 0.6;
+}
+.hm-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px; margin: 0 6px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--text-primary); text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.hm-item svg { flex-shrink: 0; color: var(--text-secondary); transition: color 0.2s; }
+.hm-item:hover { background: rgba(255,255,255,0.05); }
+.hm-item:hover svg { color: var(--accent); }
+.hm-item.active { background: rgba(6, 182, 212, 0.1); color: var(--accent); }
+.hm-item.active svg { color: var(--accent); }
+.hm-item.is-hidden { display: none; }
+
+.hm-divider { height: 1px; background: var(--glass-border); margin: 4px 18px; }
+
+#hm-footer {
+  display: flex; border-top: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+.hm-footer-logout { color: var(--text-secondary); text-decoration: none; }
+.hm-footer-logout:hover { color: var(--accent); background: rgba(255,255,255,0.03); }
+[data-theme="light"] .hm-footer-logout:hover { background: rgba(0,0,0,0.04); }
+.hm-footer-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 8px; background: none; border: none;
+  color: var(--text-secondary); font-size: 11px; font-weight: 600;
+  font-family: inherit; cursor: pointer; transition: color 0.2s, background 0.2s;
+}
+.hm-footer-btn:hover { color: var(--accent); background: rgba(255,255,255,0.03); }
+.hm-footer-btn + .hm-footer-btn { border-left: 1px solid var(--glass-border); }
+
+[data-theme="light"] .hm-item:hover { background: rgba(0,0,0,0.04); }
+[data-theme="light"] .hm-item.active { background: rgba(8, 145, 178, 0.1); }
+[data-theme="light"] .hm-footer-btn:hover { background: rgba(0,0,0,0.03); }
+
+#halal-map-root #search-bar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 30;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  border-radius: 16px;
+  padding: 16px;
+}
+#halal-map-root .icon-base { color: var(--text-secondary); transition: color 0.2s; }
+#halal-map-root .icon-base:hover { color: var(--accent); }
+#halal-map-root .map-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 10px;
+  color: var(--btn-text);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+#halal-map-root .map-icon-btn:hover {
+  border-color: var(--btn-hover-border);
+  color: var(--btn-hover-text);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+#halal-map-root .map-icon-btn i { color: inherit; transition: color 0.2s; }
+#halal-map-root #location-btn {
+  width: 34px; height: 34px; margin-left: auto;
+}
+#halal-map-root #location-btn.active { color: #22c55e; border-color: rgba(34, 197, 94, 0.45); }
+#halal-map-root #location-btn.failed { color: #ef4444; border-color: rgba(239, 68, 68, 0.45); }
+#halal-map-root #location-btn.loading { color: var(--accent); }
+#halal-map-root #location-btn.loading svg { animation: spin 1s linear infinite; }
+#halal-map-root #mosque-toggle.active { color: #22c55e; border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.1); }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-3px)} 40%{transform:translateX(3px)} 60%{transform:translateX(-2px)} 80%{transform:translateX(2px)} }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+#halal-map-root #theme-toggle { width: 34px; height: 34px; }
+.map-inline-icon-sm { width: 16px; height: 16px; }
+.map-inline-icon-md { width: 18px; height: 18px; }
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.map-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.map-spacer {
+  flex: 1;
+}
+.map-square-btn {
+  width: 40px;
+  height: 40px;
+}
+.map-lang-label {
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 1px;
+}
+.map-search-input {
+  margin-bottom: 8px;
+}
+.map-filter-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.map-filter-fill {
+  flex: 1;
+}
+#halal-map-root .jd-toolbar .map-filter-row { margin-bottom: 0; }
+.map-subcategory-filter {
+  margin-top: 6px;
+}
+.map-actions-row {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+.map-account-btn {
+  margin-right: auto;
+}
+.map-drawer-actions {
+  display: flex;
+  gap: 6px;
+}
+.map-chip-btn {
+  width: auto;
+  height: 34px;
+  gap: 4px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.map-chip-btn-accent {
+  color: var(--accent);
+}
+#halal-map-root #ads-toggle:hover {
+  border-color: #eab308;
+  color: #facc15;
+  box-shadow: 0 4px 14px rgba(234,179,8,0.3);
+}
+#halal-map-root #jobs-toggle:hover {
+  border-color: #06b6d4;
+  color: #22d3ee;
+  box-shadow: 0 4px 14px rgba(6,182,212,0.3);
+}
+.nav-redirect-icon-wrap {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.nav-redirect-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+}
+.story-ring-hidden {
+  display: none;
+}
+.story-report-copy {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.loc-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.loc-popup-modal {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px 28px 24px;
+  max-width: 380px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 16px 60px rgba(0,0,0,0.4);
+  text-align: center;
+}
+.loc-popup-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.loc-popup-header span {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.loc-popup-icon {
+  color: var(--accent);
+}
+.loc-popup-body p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+.loc-popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.loc-popup-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.loc-popup-btn:hover { opacity: 0.85; }
+.loc-popup-btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.loc-popup-btn-secondary {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+}
+.loc-popup-inline-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.loc-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+.loc-popup-close:hover {
+  color: var(--text-primary);
+}
+
+
+#halal-map-root #search-bar input, #halal-map-root #search-bar select {
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  color: var(--input-text);
+  outline: none;
+  width: 100%;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+#halal-map-root #search-bar input:focus, #halal-map-root #search-bar select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+#halal-map-root #search-bar input::placeholder { color: var(--input-placeholder); }
+#halal-map-root #search-bar select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+}
+#halal-map-root #search-bar input { box-shadow: inset 0 1px 3px rgba(0,0,0,0.06); }
+
+#halal-map-root select option { background: var(--dropdown-option-bg); color: var(--input-text); }
+#halal-map-root select option:hover { background: var(--dropdown-option-hover); }
+
+#halal-map-root #sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 100%;
+  z-index: 35;
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-left: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  color: var(--text-primary);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(100%);
+  display: flex;
+  flex-direction: column;
+}
+#halal-map-root #sidebar.open { transform: translateX(0); }
+#halal-map-root #sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 24px 16px;
+  position: relative;
+}
+#halal-map-root #sidebar-content::-webkit-scrollbar { width: 5px; }
+#halal-map-root #sidebar-content::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+#halal-map-root #sidebar-content::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+
+#halal-map-root #sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 34;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+#halal-map-root #sidebar-backdrop.show { opacity: 1; pointer-events: auto; }
+
+#halal-map-root .halal-sb-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 2;
+  background: var(--section-bg);
+  border: 1px solid var(--section-border);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+#halal-map-root .halal-sb-close:hover { color: var(--btn-hover-text); border-color: var(--btn-hover-border); background: var(--badge-bg); }
+#halal-map-root .halal-sb-cover {
+  position: relative; width: 100%; border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 14px; aspect-ratio: 16/9;
+  background: var(--section-bg);
+}
+#halal-map-root .halal-sb-cover.halal-sb-cover-placeholder {
+  border: 1px dashed var(--section-border);
+  display: flex; align-items: center; justify-content: center;
+}
+#halal-map-root .halal-sb-cover-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+#halal-map-root .halal-sb-cover-placeholder-icon {
+  opacity: 0.4;
+}
+#halal-map-root .halal-sb-cover-logo {
+  position: absolute; top: 12px; left: 12px;
+  width: 52px; height: 52px; border-radius: 10px;
+  background: transparent;
+  display: flex;
+  align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  padding: 4px;
+}
+#halal-map-root .halal-sb-cover-logo.has-story {
+  cursor: pointer;
+}
+#halal-map-root .halal-sb-cover-logo.has-story .story-ring-static {
+  inset: -2px; border-radius: 50%;
+}
+#halal-map-root .halal-sb-cover-logo-img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+#halal-map-root .halal-sb-category {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1.2px; margin-bottom: 4px;
+}
+#halal-map-root .halal-sb-name { font-size: 22px; font-weight: 700; margin-bottom: 4px; line-height: 1.2; }
+#halal-map-root .halal-sb-address { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.5; }
+#halal-map-root .halal-sb-desc { font-size: 13px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 14px; }
+#halal-map-root .halal-sb-link { font-size: 13px; color: var(--accent); word-break: break-all; display: inline-block; margin-bottom: 12px; }
+#halal-map-root .halal-sb-link:hover { text-decoration: underline; }
+
+#halal-map-root .halal-sb-section-title {
+  font-size: 13px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--text-secondary); margin-bottom: 12px;
+}
+
+#halal-map-root .halal-sb-offer-title {
+  font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; background: rgba(234,179,8,0.2); color: #facc15;
+  border: 1px solid rgba(234,179,8,0.35); border-radius: 10px;
+  padding: 4px 12px; margin-bottom: 12px; display: inline-block;
+}
+
+#halal-map-root .halal-sb-offer-card {
+  background: rgba(234,179,8,0.2); border: 1px solid rgba(234,179,8,0.35);
+  border-radius: 10px; padding: 10px 12px;
+}
+
+#halal-map-root .halal-sb-section {
+  background: var(--section-bg); border: 1px solid var(--section-border);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 16px;
+}
+
+#halal-map-root .halal-sb-section-offer {
+  background: rgba(234,179,8,0.25); border: 1px solid rgba(234,179,8,0.35);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 16px;
+}
+
+#halal-map-root .halal-sb-section-offer .halal-sb-offer-title {
+  color: #fff;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+#halal-map-root .halal-sb-section-offer .halal-sb-offer-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+#halal-map-root .halal-sb-section-offer .halal-sb-offer-card div {
+  color: #fff !important;
+}
+
+#halal-map-root .halal-sb-section-offer .halal-sb-offer-card a.dd-card-btn {
+  color: #fff;
+  background: rgba(0,0,0,0.6);
+  border-color: rgba(255,255,255,0.3);
+}
+
+#halal-map-root .halal-sb-section-offer .halal-sb-offer-card a.dd-card-btn:hover {
+  color: #000;
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(0,0,0,0.3);
+}
+
+#halal-map-root .halal-sb-section-offer .halal-sb-offer-card div {
+  color: #fff !important;
+}
+
+#halal-map-root .halal-sb-modes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+#halal-map-root .halal-mode-btn {
+  padding: 10px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  line-height: 1.3;
+}
+#halal-map-root .halal-mode-btn:hover, #halal-map-root .halal-mode-btn.active {
+  border-color: var(--btn-hover-border);
+  background: var(--badge-bg);
+  color: var(--btn-hover-text);
+  transform: translateY(-1px);
+}
+#halal-map-root .halal-mode-btn .mode-icon { display: block; margin: 0 auto 2px; }
+
+#halal-map-root #distance-result { font-size: 13px; min-height: 22px; }
+#halal-map-root .halal-sb-success { color: #22c55e; font-weight: 600; }
+#halal-map-root .halal-sb-loading { color: var(--text-secondary); font-style: italic; }
+#halal-map-root .halal-sb-error { color: #ef4444; font-size: 13px; }
+
+#halal-map-root .halal-sb-origin { margin-bottom: 14px; }
+#halal-map-root .halal-sb-origin-label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--text-secondary); margin-bottom: 6px;
+}
+#halal-map-root .halal-sb-origin-row { display: flex; gap: 6px; }
+#halal-map-root .halal-sb-origin-input {
+  flex: 1; background: var(--input-bg); border: 1px solid var(--input-border);
+  color: var(--input-text); outline: none; border-radius: 8px;
+  padding: 8px 10px; font-size: 12px; min-width: 0;
+}
+#halal-map-root .halal-sb-origin-input:focus { border-color: var(--accent); }
+#halal-map-root .halal-sb-origin-btn {
+  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--input-border);
+  background: var(--input-bg); color: var(--input-text); font-size: 11px;
+  font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: all 0.2s; flex-shrink: 0;
+}
+#halal-map-root .halal-sb-origin-btn:hover { border-color: var(--btn-hover-border); background: var(--badge-bg); color: var(--btn-hover-text); }
+#halal-map-root .icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; }
+#halal-map-root .halal-sb-origin-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#halal-map-root .halal-sb-origin-current {
+  font-size: 11px; color: var(--text-secondary); margin-top: 4px;
+  word-break: break-all; display: flex; align-items: center; gap: 4px;
+}
+#halal-map-root .halal-sb-origin-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
+}
+
+#halal-map-root .pin-marker {
+  cursor: pointer; width: 40px; height: 40px;
+  pointer-events: auto; z-index: 1;
+}
+#halal-map-root .pin-marker:hover { z-index: 20; }
+#halal-map-root .pin-marker.active { z-index: 20; }
+#halal-map-root .pin-marker .pin-head {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--pin-body);
+  box-shadow: 0 4px 14px var(--pin-shadow);
+  transition: box-shadow 0.25s;
+}
+#halal-map-root .pin-marker:hover .pin-head {
+  box-shadow: 0 8px 24px var(--pin-shadow);
+}
+#halal-map-root .pin-marker.active .pin-head {
+  box-shadow: 0 0 0 3px var(--pin-glow), 0 8px 24px var(--pin-shadow);
+}
+#halal-map-root .pin-marker .pin-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--pin-icon-bg);
+  font-size: 14px; font-weight: 700; color: var(--pin-icon-color);
+  overflow: hidden;
+}
+#halal-map-root .pin-marker .pin-icon img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+}
+
+#halal-map-root .biz-marker {
+  cursor: pointer; pointer-events: auto; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px;
+}
+#halal-map-root .biz-marker:hover { z-index: 30; }
+#halal-map-root .biz-marker.active { z-index: 30; }
+#halal-map-root .biz-marker[data-event-id] { z-index: 1; }
+#halal-map-root .biz-marker[data-event-id]:hover { z-index: 30; }
+#halal-map-root .biz-marker[data-event-id].active { z-index: 30; }
+#halal-map-root .biz-marker .biz-marker-body {
+  width: 62px; height: 62px; border-radius: 50%;
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  transition: transform 0.2s;
+}
+#halal-map-root .biz-marker:hover .biz-marker-body {
+  transform: scale(1.15);
+}
+#halal-map-root .biz-marker .biz-marker-img {
+  width: 100%; height: 100%; display: block; padding: 10px;
+  object-fit: contain; border-radius: 50%;
+}
+#halal-map-root .biz-marker .biz-marker-badge {
+  display: inline-flex; align-items: center; gap: 1px;
+  font-size: 7px; font-weight: 700; padding: 1px 4px; border-radius: 3px;
+  background: var(--badge-bg); color: #fff;
+  border: 1px solid var(--badge-border);
+  line-height: 1.1; vertical-align: middle; margin-left: 4px; flex-shrink: 0;
+}
+#halal-map-root .biz-marker .biz-marker-label {
+  display: none;
+  font-size: 10px; font-weight: 600; color: var(--text-primary);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 3px 8px 3px 6px; border-radius: 5px;
+  box-shadow: 0 2px 8px var(--shadow);
+  border: 1px solid var(--glass-border);
+  max-width: 160px;
+}
+#halal-map-root .biz-marker:hover .biz-marker-label,
+#halal-map-root .biz-marker.long-press .biz-marker-label {
+  display: inline-flex; align-items: center;
+}
+#halal-map-root .biz-marker.no-logo .biz-marker-label {
+  display: inline-flex; align-items: center;
+}
+#halal-map-root .biz-marker .biz-marker-name {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  flex: 0 1 auto; min-width: 0;
+}
+#halal-map-root .biz-marker .biz-marker-label::before {
+  content: ''; display: inline-block;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0; margin-right: 4px;
+}
+
+/* ===== ISLAMIC ORGANIZATION MARKER ===== */
+#halal-map-root .biz-marker.islamic-org {
+  --ring-color: #22c55e;
+  --ring-color-light: #4ade80;
+  --ring-glow: rgba(34,197,94,0.35);
+  --ring-glow-light: rgba(34,197,94,0.5);
+}
+#halal-map-root .biz-marker.islamic-org .biz-marker-body {
+  width: 66px; height: 66px;
+  background: rgba(34, 197, 94, 0.07);
+  box-shadow: 0 0 0 2.5px rgba(34, 197, 94, 0.35), 0 0 0 5px rgba(34, 197, 94, 0.1);
+  border-radius: 50%;
+}
+#halal-map-root .biz-marker.islamic-org .biz-marker-img {
+  padding: 14px;
+  border-radius: 50%;
+}
+#halal-map-root .biz-marker.islamic-org .biz-marker-label::before {
+  background: #22c55e;
+}
+#halal-map-root .biz-marker.islamic-org .islamic-marker-deco {
+  position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  width: 32px; height: 16px; pointer-events: none; z-index: 5;
+  opacity: 0.85;
+}
+#halal-map-root .biz-marker.islamic-org.no-logo .biz-marker-body {
+  background: rgba(34, 197, 94, 0.12);
+}
+#halal-map-root .biz-marker.islamic-org.no-logo .islamic-marker-default {
+  width: 42px; height: 42px;
+  opacity: 0.9;
+}
+#halal-map-root .biz-marker.islamic-org .biz-marker-body.story-active {
+  width: 66px; height: 66px; padding: 0;
+}
+#halal-map-root .biz-marker.islamic-org .biz-marker-body.story-active::before {
+  border-width: 2.5px;
+  border-color: #22c55e;
+}
+#halal-map-root .biz-marker.islamic-org .story-ring .ring-pulse {
+  border-color: #22c55e;
+}
+#halal-map-root .mosque-popup .maplibregl-popup-content {
+  background: var(--glass-bg) !important; backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border); border-radius: 12px !important;
+  color: var(--text-primary); font-family: 'Poppins', sans-serif; padding: 14px 18px !important;
+  box-shadow: var(--shadow);
+}
+#halal-map-root .mosque-popup .maplibregl-popup-tip { border-top-color: var(--glass-bg) !important; }
+#halal-map-root .mosque-popup .maplibregl-popup-close-button { color: var(--text-secondary); font-size: 18px; top: 4px; right: 6px; }
+
+#halal-map-root .mosque-photo {
+  width: 100%; border-radius: 12px; overflow: hidden; margin-bottom: 14px;
+  border: 1px solid var(--glass-border); aspect-ratio: 16 / 9;
+  background: var(--input-bg);
+}
+#halal-map-root .mosque-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+#halal-map-root .mosque-prayer-title {
+  font-size: 13px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--text-secondary); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+#halal-map-root .mosque-prayer-times { margin-bottom: 16px; }
+#halal-map-root .mosque-prayer-times .prayer-row { padding: 5px 0; }
+
+#halal-map-root .journey-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border-radius: var(--radius-sm); border: none;
+  font-weight: 700; font-size: 13px; cursor: pointer;
+  transition: all 0.25s ease; margin-top: 10px; width: 100%;
+}
+#halal-map-root .journey-start-btn {
+  background: var(--btn-primary-bg); color: var(--btn-primary-text);
+}
+#halal-map-root .journey-start-btn:hover { background: var(--accent); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(34,211,238,0.3); }
+#halal-map-root .journey-end-btn {
+  background: rgba(239, 68, 68, 0.12); color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+#halal-map-root .journey-end-btn:hover { background: rgba(239, 68, 68, 0.22); transform: translateY(-1px); }
+
+#halal-map-root .moon-icon-svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+#halal-map-root #nav-redirect-overlay {
+  position: fixed; inset: 0; z-index: 55;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease; padding: 20px;
+}
+#halal-map-root #nav-redirect-overlay.show { opacity: 1; pointer-events: auto; }
+#halal-map-root #nav-redirect-popup {
+  background: var(--glass-bg); backdrop-filter: blur(22px);
+  border: 1px solid var(--glass-border); border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5); max-width: 440px; width: 100%;
+  padding: 32px 28px 28px; color: var(--text-primary);
+  transform: scale(0.9);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#halal-map-root #nav-redirect-overlay.show #nav-redirect-popup { transform: scale(1); }
+#halal-map-root .nav-redirect-title {
+  font-size: 18px; font-weight: 700; text-align: center; margin-bottom: 12px;
+}
+#halal-map-root .nav-redirect-message {
+  font-size: 13px; color: var(--text-secondary); text-align: center;
+  line-height: 1.6; margin-bottom: 20px;
+}
+#halal-map-root .nav-redirect-actions { display: flex; gap: 10px; }
+#halal-map-root .nav-redirect-btn {
+  flex: 1; padding: 14px; border-radius: var(--radius-sm); border: none;
+  font-weight: 700; font-size: 14px; cursor: pointer;
+  transition: all 0.25s ease;
+}
+#halal-map-root .nav-redirect-btn.accept { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+#halal-map-root .nav-redirect-btn.accept:hover { background: var(--accent); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(34,211,238,0.3); }
+#halal-map-root .nav-redirect-btn.cancel {
+  background: var(--section-bg); color: var(--text-primary);
+  border: 1px solid var(--section-border);
+}
+#halal-map-root .nav-redirect-btn.cancel:hover { border-color: var(--btn-hover-border); transform: translateY(-1px); }
+
+#halal-map-root .journey-info { margin-top: 4px; }
+#halal-map-root .journey-info-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; background: var(--input-bg);
+  border: 1px solid var(--accent); border-radius: 10px; margin-bottom: 12px;
+  font-size: 13px; font-weight: 700; color: var(--accent);
+}
+#halal-map-root .journey-info-body { padding: 0 2px; }
+#halal-map-root .journey-info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 0; font-size: 13px;
+}
+#halal-map-root .journey-info-row span:first-child { color: var(--text-secondary); }
+#halal-map-root .journey-info-row span:last-child { font-weight: 600; color: var(--text-primary); }
+
+#halal-map-root .nav-panel {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 30; width: 92%; max-width: 420px;
+  background: var(--glass-bg); backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--glass-border); border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  padding: 16px; color: var(--text-primary);
+  animation: navSlideUp 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes navSlideUp {
+  from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+  to { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+#halal-map-root .nav-panel-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+#halal-map-root .nav-panel-dest {
+  font-size: 14px; font-weight: 700; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; flex: 1;
+}
+#halal-map-root .nav-panel-mode {
+  font-size: 11px; color: var(--text-secondary); white-space: nowrap;
+  display: flex; align-items: center; gap: 4px; margin-left: 8px;
+}
+#halal-map-root .nav-panel-instruction {
+  background: var(--section-bg); border: 1px solid var(--section-border);
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+#halal-map-root .nav-panel-step-text {
+  font-size: 13px; font-weight: 600; flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#halal-map-root .nav-panel-step-dist {
+  font-size: 11px; color: var(--text-secondary); white-space: nowrap;
+  margin-left: 8px; flex-shrink: 0;
+}
+#halal-map-root .nav-panel-progress {
+  height: 3px; background: var(--section-border); border-radius: 2px;
+  margin-bottom: 10px; overflow: hidden;
+}
+#halal-map-root .nav-panel-progress-bar {
+  height: 100%; background: var(--accent); border-radius: 2px;
+  width: 0; transition: width 1s ease;
+}
+#halal-map-root .nav-panel-stats {
+  display: flex; gap: 12px; margin-bottom: 12px;
+}
+#halal-map-root .nav-panel-stat {
+  flex: 1; background: var(--section-bg); border-radius: 10px;
+  padding: 8px 12px; text-align: center;
+}
+#halal-map-root .nav-panel-stat-label {
+  display: block; font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 2px;
+}
+#halal-map-root .nav-panel-stat-value {
+  display: block; font-size: 15px; font-weight: 700;
+}
+#halal-map-root .nav-panel-controls {
+  display: flex; gap: 8px;
+}
+#halal-map-root .nav-panel-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 10px; border-radius: 12px; border: none;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  background: var(--section-bg); border: 1px solid var(--section-border);
+  color: var(--text-primary); transition: all 0.2s;
+}
+#halal-map-root .nav-panel-btn:hover { border-color: var(--btn-hover-border); background: var(--badge-bg); }
+#halal-map-root .nav-panel-stop {
+  background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.2);
+  color: #ef4444;
+}
+#halal-map-root .nav-panel-stop:hover { background: rgba(239,68,68,0.2); }
+#halal-map-root .nav-arrow-marker {
+  cursor: default; pointer-events: none;
+}
+#halal-map-root .nav-arrow-inner {
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+#halal-map-root #video-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  padding: 20px;
+}
+#halal-map-root #video-popup-overlay.show { opacity: 1; pointer-events: auto; }
+#halal-map-root #video-popup {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  color: var(--text-primary);
+  transform: scale(0.9);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  padding: 32px 28px 28px;
+}
+#halal-map-root #video-popup-overlay.show #video-popup { transform: scale(1); }
+#halal-map-root #video-popup::-webkit-scrollbar { width: 5px; }
+#halal-map-root #video-popup::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+#halal-map-root #video-popup::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+#halal-map-root .vp-name { font-size: 22px; font-weight: 700; margin-bottom: 2px; }
+#halal-map-root .vp-cat { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+#halal-map-root .vp-cat svg, #halal-map-root .dd-card-cat svg, #halal-map-root .halal-sb-category svg { color: inherit !important; stroke: currentColor !important; }
+#halal-map-root .vp-address { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+#halal-map-root .vp-desc { font-size: 13px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 14px; }
+#halal-map-root .af-row { display: flex; gap: 10px; }
+#halal-map-root .af-field { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+#halal-map-root .af-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-secondary); }
+#halal-map-root .af-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 13px; font-family: inherit; outline: none; box-sizing: border-box; transition: border-color 0.2s; }
+#halal-map-root .af-input:focus { border-color: var(--accent); }
+#halal-map-root .af-input::placeholder { color: var(--input-placeholder); }
+#halal-map-root .af-ta { resize: vertical; min-height: 50px; }
+@media (max-width:480px) { #halal-map-root .af-row { flex-direction: column; gap: 8px; } }
+#halal-map-root .vp-video-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 16px;
+}
+#halal-map-root .vp-video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#halal-map-root .vp-video-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+#halal-map-root .vp-route-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+#halal-map-root .vp-route-btn:hover { background: var(--accent); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(34,211,238,0.3); }
+#halal-map-root .vp-halal-reason {
+  margin-top: 12px; padding: 12px; background: var(--halal-box-bg);
+  border: 1px solid var(--halal-box-border); border-radius: 12px; margin-bottom: 14px;
+}
+#halal-map-root .vp-halal-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; color: var(--badge-text); margin-bottom: 4px; display: block;
+}
+#halal-map-root .vp-halal-reason p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
+#halal-map-root .vp-event-info { margin-bottom: 14px; padding: 10px 12px; background: var(--input-bg); border-radius: 8px; border: 1px solid var(--glass-border); }
+#halal-map-root .vp-event-info-row { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
+#halal-map-root .vp-event-info-row + .vp-event-info-row { border-top: 1px solid var(--glass-border); margin-top: 3px; padding-top: 6px; }
+#halal-map-root .vp-event-info-label { font-weight: 600; color: var(--text-secondary); min-width: 72px; flex-shrink: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; }
+#halal-map-root .vp-access-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 4px; text-transform: uppercase; }
+#halal-map-root .vp-access-free { background: #16a34a; color: #fff; }
+#halal-map-root .vp-access-paid { background: #dc2626; color: #fff; }
+#halal-map-root .halal-sb-halal {
+  margin-top: 12px; margin-bottom: 16px; padding: 12px; background: var(--halal-box-bg);
+  border: 1px solid var(--halal-box-border); border-radius: 12px;
+}
+#halal-map-root .halal-sb-halal-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; color: var(--badge-text); margin-bottom: 4px; display: block;
+}
+#halal-map-root .halal-sb-halal p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
+
+#halal-map-root .halal-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9px; font-weight: 800;
+  padding: 2px 8px; border-radius: 6px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border: 1px solid var(--badge-border);
+  line-height: 1.2; margin-left: 8px; flex-shrink: 0; vertical-align: middle;
+}
+#halal-map-root .icon-award {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; flex-shrink: 0;
+}
+#halal-map-root .icon-award svg { display: block; width: 100%; height: 100%; }
+
+#halal-map-root .vp-meta {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  min-height: 24px;
+}
+#halal-map-root .vp-legal-type {
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px;
+  background: #fbbf24; color: #1a1a2e;
+  border: none; line-height: 1.3;
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
+#halal-map-root .vp-stars { display: inline-flex; gap: 2px; }
+#halal-map-root .vp-star { font-size: 18px; color: var(--feedback-star-empty); line-height: 1; }
+#halal-map-root .vp-star.filled { color: #fbbf24; }
+#halal-map-root .vp-rating-count { font-size: 11px; color: var(--text-secondary); margin-left: 4px; }
+#halal-map-root .vp-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 800;
+  padding: 3px 8px; border-radius: 6px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border: 1px solid var(--badge-border);
+  margin-left: auto;
+}
+#halal-map-root .halal-verified-note {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9px; font-weight: 800;
+  padding: 4px 12px; border-radius: 20px;
+  line-height: 1.3; vertical-align: middle;
+  margin-top: 10px; margin-bottom: 12px;
+}
+
+/* Halal Compliance Badge (map front-end) */
+.hc-badge {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 9px; font-weight: 800;
+  padding: 4px 12px; border-radius: 20px;
+  line-height: 1.3; text-transform: uppercase; letter-spacing: 0.3px;
+  vertical-align: middle;
+}
+.hc-badge-fully_halal { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+.hc-badge-mostly_halal { background: rgba(234,179,8,0.2); color: #facc15; border: 1px solid rgba(234,179,8,0.35); }
+.hc-badge-partial { background: rgba(249,115,22,0.2); color: #fb923c; border: 1px solid rgba(249,115,22,0.35); }
+.hc-badge-non_compliant { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+/* Small badge for markers/search */
+.hc-badge-sm { font-size: 8px; padding: 2px 8px; border-radius: 10px; }
+
+/* Popup photo gallery */
+#halal-map-root .vp-photo-section { margin-bottom: 12px; }
+#halal-map-root .vp-photo-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+#halal-map-root .vp-photo-carousel { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; }
+#halal-map-root .vp-photo-carousel::-webkit-scrollbar { height: 3px; }
+#halal-map-root .vp-photo-carousel::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+#halal-map-root .vp-photo-item { flex: 0 0 auto; width: 80px; height: 80px; border-radius: 8px; overflow: hidden; cursor: pointer; scroll-snap-align: start; border: 1px solid var(--glass-border); position: relative; }
+#halal-map-root .vp-photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s; }
+#halal-map-root .vp-photo-item:hover img { transform: scale(1.08); }
+
+#halal-map-root .prayer-widget {
+  border-top: 1px solid var(--glass-border); padding: 14px 20px;
+  flex-shrink: 0; cursor: pointer; transition: background 0.2s;
+}
+#halal-map-root .prayer-widget:hover { background: var(--prayer-hover); }
+#halal-map-root .prayer-next {
+  display: flex; align-items: center; gap: 8px; font-size: 13px;
+}
+#halal-map-root #prayer-next-name {
+  font-weight: 700; color: var(--accent); text-transform: uppercase; font-size: 11px;
+  letter-spacing: 0.5px; min-width: 60px;
+}
+#halal-map-root #prayer-next-time {
+  font-weight: 700; font-size: 16px; color: var(--text-primary);
+}
+#halal-map-root #prayer-remaining {
+  font-size: 11px; color: var(--text-secondary); margin-left: auto; font-weight: 600;
+}
+#halal-map-root .prayer-all {
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--glass-border);
+}
+#halal-map-root .prayer-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 4px 0; font-size: 12px;
+}
+#halal-map-root .prayer-row span:first-child { color: var(--text-secondary); font-weight: 500; }
+#halal-map-root .prayer-row span:last-child {
+  color: var(--text-primary); font-weight: 600; font-family: monospace;
+}
+#halal-map-root .prayer-row.current-prayer span { color: var(--accent); font-weight: 700; }
+#halal-map-root .prayer-row.current-prayer { background: rgba(6,182,212,0.06); border-radius: 6px; padding: 4px 6px; margin: 0 -6px; }
+#halal-map-root .hidden { display: none; }
+
+/* Quran player */
+#halal-map-root .quran-section { border-top:1px solid var(--glass-border); padding:0; }
+#halal-map-root .quran-header {
+  display:flex; align-items:center; gap:8px; padding:12px 20px; cursor:pointer;
+  font-size:13px; font-weight:600; color:var(--text-primary); transition:background 0.2s;
+}
+#halal-map-root .quran-header:hover { background:var(--prayer-hover); }
+#halal-map-root .quran-toggle { margin-left:auto; transition:transform 0.2s; }
+#halal-map-root .quran-section.collapsed .quran-toggle { transform:rotate(-90deg); }
+#halal-map-root .quran-section.collapsed .quran-body { display:none; }
+#halal-map-root .quran-body { padding:0 20px 14px; }
+#halal-map-root .quran-body select {
+  width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--input-border);
+  background:var(--input-bg); color:var(--input-text); font-size:12px; margin-bottom:8px; outline:none;
+}
+#halal-map-root .quran-body select:focus { border-color:var(--accent); }
+#halal-map-root .quran-controls { display:flex; justify-content:center; margin-top:8px; gap:8px; }
+#halal-map-root .quran-btn {
+  display:inline-flex; align-items:center; gap:6px; padding:8px 20px;
+  border-radius:8px; border:1px solid var(--input-border); background:var(--btn-bg);
+  color:var(--text-primary); font-size:12px; font-weight:600; cursor:pointer; transition:all 0.2s;
+}
+#halal-map-root .quran-btn:hover { border-color:var(--accent); color:var(--accent); }
+#halal-map-root .quran-progress { width:100%; height:6px; background:var(--input-border); border-radius:3px; margin-top:10px; cursor:pointer; position:relative; }
+#halal-map-root .quran-progress-fill { height:100%; width:0%; background:var(--accent); border-radius:3px; transition:width 0.1s linear; }
+#halal-map-root .quran-time { text-align:center; font-size:11px; color:var(--text-muted); margin-top:4px; }
+#halal-map-root #sidebar-credit {
+  text-align: center; padding: 16px 24px;
+  border-top: 1px solid var(--glass-border);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+#halal-map-root #sidebar-credit p {
+  margin: 0;
+  font-size: 8px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.25em; color: var(--text-secondary); opacity: 0.6; margin-bottom: 3px;
+}
+#halal-map-root #sidebar-credit .footer-name {
+  font-size: 12px; font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--text-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+#halal-map-root #sidebar-credit .footer-link {
+  font-size: 9px; color: var(--accent); opacity: 0.5;
+  text-decoration: none; transition: opacity 0.3s;
+  pointer-events: auto;
+}
+#halal-map-root #sidebar-credit .footer-link:hover { opacity: 1; }
+
+@media (max-width: 640px) {
+#halal-map-root #search-bar {
+    width: 100%; max-width: 100%; left: 0; right: 0; top: 0; bottom: auto;
+    border-radius: 0 0 24px 24px;
+    padding: 0;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+    touch-action: none;
+    max-height: 85vh;
+    display: flex; flex-direction: column;
+  }
+#halal-map-root #search-bar.sb-collapsed { transform: translateY(calc(-100% + 54px)); }
+#halal-map-root #search-bar.sb-expanded { transform: translateY(0); }
+#halal-map-root #sb-body {
+    padding: 4px 16px 8px;
+    overflow-y: auto;
+    flex: 1;
+    max-height: calc(85vh - 36px);
+  }
+#halal-map-root #sb-body::-webkit-scrollbar { width: 4px; }
+#halal-map-root #sb-body::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+#halal-map-root #sb-body::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+#halal-map-root .sb-handle {
+    display: flex; align-items: center; justify-content: center;
+    padding: 6px 0 10px; cursor: grab; touch-action: none;
+    user-select: none; -webkit-user-select: none;
+    flex-shrink: 0;
+  }
+#halal-map-root .sb-handle-bar {
+    width: 40px; height: 4px; border-radius: 2px;
+    background: var(--text-secondary); opacity: 0.4;
+  }
+#halal-map-root #sidebar { width: 88%; }
+#halal-map-root #sidebar-content { padding: 60px 18px 0; }
+#halal-map-root #sidebar .halal-sb-close { top: 16px; right: 16px; width: 40px; height: 40px; }
+#halal-map-root .halal-sb-modes { grid-template-columns: repeat(3, 1fr); }
+#halal-map-root #sidebar-backdrop.show { pointer-events: auto; }
+#halal-map-root #sidebar-credit { padding: 12px 18px; }
+#halal-map-root .nav-panel { bottom: 12px; width: 96%; padding: 14px; border-radius: 16px; }
+#halal-map-root .nav-panel-stats { gap: 8px; }
+#halal-map-root .nav-panel-stat { padding: 6px 8px; }
+#halal-map-root .nav-panel-stat-value { font-size: 13px; }
+}
+
+@media (min-width: 641px) {
+#halal-map-root #search-bar.sb-collapsed { transform: none; }
+#halal-map-root #sb-handle { display: none; }
+#halal-map-root body.sidebar-open #search-bar {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+#halal-map-root #sidebar { width: 360px; }
+}
+
+#halal-map-root .halal-photo-section { margin-top: 20px; }
+#halal-map-root .halal-sb-section .halal-photo-section { margin-top: 0; }
+#halal-map-root .halal-sb-section .halal-feedback-section { margin-top: 0; padding: 0; border-top: none; }
+#halal-map-root .halal-photo-label {
+  font-size: 13px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--text-secondary); margin-bottom: 10px;
+}
+#halal-map-root .halal-photo-carousel {
+  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; padding-bottom: 6px;
+}
+#halal-map-root .halal-photo-carousel::-webkit-scrollbar { height: 4px; }
+#halal-map-root .halal-photo-carousel::-webkit-scrollbar-track { background: var(--scrollbar-bg); border-radius: 2px; }
+#halal-map-root .halal-photo-carousel::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+#halal-map-root .halal-photo-item {
+  flex: 0 0 auto; width: 120px; height: 80px; border-radius: 8px;
+  overflow: hidden; cursor: pointer; scroll-snap-align: start;
+  border: 1px solid var(--glass-border);
+}
+#halal-map-root .halal-photo-item:hover { transform: scale(1.03); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+#halal-map-root .halal-photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s; }
+#halal-map-root .halal-photo-item:hover img { transform: scale(1.08); }
+
+/* Touch photo preview overlay */
+.photo-touch-preview {
+  position: fixed; inset: 0; z-index: 99999;
+  background: rgba(0,0,0,0.8);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; animation: ptp-fadein 0.2s ease;
+}
+@keyframes ptp-fadein { from { opacity: 0; } to { opacity: 1; } }
+.photo-touch-preview img {
+  max-width: 92vw; max-height: 92vh;
+  object-fit: contain; border-radius: 12px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+}
+
+/* Photo hover tooltip */
+.photo-hover-tooltip {
+  position: fixed; z-index: 99999; pointer-events: none;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.4);
+  animation: ptp-fadein 0.15s ease;
+}
+.photo-hover-tooltip img {
+  display: block;
+  object-fit: contain;
+}
+#halal-map-root .halal-photo-empty {
+  padding: 20px; text-align: center; color: var(--text-secondary);
+  font-size: 12px; border: 1px dashed var(--input-border); border-radius: 12px;
+  background: var(--input-bg);
+}
+#halal-map-root .halal-photo-viewer {
+  position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.85);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  padding: 20px;
+}
+#halal-map-root .halal-photo-viewer.show { opacity: 1; pointer-events: auto; }
+#halal-map-root .halal-photo-viewer img {
+  max-width: 90vw; max-height: 85vh; border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5); object-fit: contain;
+}
+#halal-map-root .halal-photo-viewer-close {
+  position: fixed; top: 20px; right: 20px; width: 40px; height: 40px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.5); color: #fff; font-size: 22px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+#halal-map-root .halal-photo-viewer-close:hover { background: rgba(255,255,255,0.15); }
+
+/* Story Viewer */
+#halal-map-root .story-ring {
+  position: absolute; inset: -2px; border-radius: 50%;
+  pointer-events: none; z-index: 2;
+}
+#halal-map-root .story-ring .ring-pulse {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--ring-color, var(--accent)); opacity: 0;
+  animation: story-pulse 2s ease-out infinite;
+}
+#halal-map-root .story-ring .ring-pulse:nth-child(2) { animation-delay: 0.6s; }
+#halal-map-root .story-ring .ring-pulse:nth-child(3) { animation-delay: 1.2s; }
+@keyframes story-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+#halal-map-root .story-ring-static {
+  position: absolute; inset: -2px; border-radius: 50%;
+  border: 2px solid var(--ring-color, var(--accent)); pointer-events: none; z-index: 2;
+  box-shadow: 0 0 6px var(--ring-glow, rgba(6,182,212,0.35));
+}
+#halal-map-root .biz-marker-body.story-active {
+  position: relative;
+  width: 60px; height: 60px;
+  padding: 8px; box-sizing: border-box;
+}
+#halal-map-root .biz-marker-body.story-active .biz-marker-img {
+  width: 100%; height: 100%;
+  object-fit: contain; display: block; padding: 0;
+  position: relative; z-index: 3; border-radius: 50%;
+}
+#halal-map-root .biz-marker-body.story-active::before {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  border: 2px solid var(--ring-color, var(--accent)); animation: story-rotate 3s linear infinite;
+}
+#halal-map-root .biz-marker-body.story-active .story-ring { inset: -2px; }
+@keyframes story-rotate {
+  0% { border-color: var(--ring-color, var(--accent)); box-shadow: 0 0 4px var(--ring-glow, rgba(6,182,212,0.3)); }
+  50% { border-color: var(--ring-color-light, #06b6d4); box-shadow: 0 0 8px var(--ring-glow-light, rgba(6,182,212,0.5)); }
+  100% { border-color: var(--ring-color, var(--accent)); box-shadow: 0 0 4px var(--ring-glow, rgba(6,182,212,0.3)); }
+}
+
+/* Event stories — purple ring */
+#halal-map-root .biz-marker[data-event-id] {
+  --ring-color: #a855f7;
+  --ring-color-light: #c084fc;
+  --ring-glow: rgba(168,85,247,0.35);
+  --ring-glow-light: rgba(168,85,247,0.5);
+}
+#halal-map-root .story-viewer--event .story-ring-static {
+  --ring-color: #a855f7;
+  --ring-glow: rgba(168,85,247,0.35);
+}
+
+/* Event toggle button purple */
+#halal-map-root #events-toggle.active {
+  color: #a855f7;
+  border-color: rgba(168,85,247,0.5);
+  background: rgba(168,85,247,0.1);
+}
+#halal-map-root #events-toggle:hover {
+  border-color: #a855f7;
+  color: #c084fc;
+  box-shadow: 0 4px 14px rgba(168,85,247,0.3);
+}
+
+/* Story Viewer Overlay */
+#halal-map-root #story-viewer-overlay {
+  position: fixed; inset: 0; z-index: 999;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#halal-map-root #story-viewer-overlay.show { opacity: 1; pointer-events: auto; }
+#halal-map-root .story-viewer-container {
+  width: 100%; height: 100%; max-width: 480px;
+  position: relative; background: #000;
+  display: flex; flex-direction: column;
+  touch-action: pan-y;
+}
+#halal-map-root .story-viewer-header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  padding: 50px 16px 16px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+}
+#halal-map-root .story-viewer-close {
+  position: absolute; top: 14px; right: 14px; z-index: 11;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: none; color: #fff; font-size: 16px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  padding: 6px; box-sizing: border-box;
+  transition: background 0.2s;
+}
+#halal-map-root .story-viewer-close:hover { background: rgba(255,255,255,0.3); }
+#halal-map-root .story-viewer-close svg { width: 16px; height: 16px; }
+#halal-map-root .story-progress-bar {
+  display: flex; gap: 4px; margin-bottom: 14px;
+}
+#halal-map-root .story-progress-segment {
+  flex: 1; height: 3px; border-radius: 2px;
+  background: rgba(255,255,255,0.25); overflow: hidden;
+}
+#halal-map-root .story-progress-segment .sp-fill {
+  height: 100%; width: 0%; border-radius: 2px;
+  background: #fff; transition: width 0.1s linear;
+}
+#halal-map-root .story-progress-segment .sp-fill.complete { width: 100% !important; }
+#halal-map-root .story-biz-info {
+  display: flex; align-items: center; gap: 10px;
+}
+#halal-map-root .story-logo-container {
+  position: relative; width: 42px; height: 42px; flex-shrink: 0;
+}
+#halal-map-root .story-logo-wrap {
+  width: 42px; height: 42px; border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  padding: 6px; box-sizing: border-box; cursor: pointer;
+}
+#halal-map-root .story-biz-logo {
+  width: 100%; height: 100%;
+  object-fit: contain; display: block; border-radius: 50%;
+}
+#halal-map-root .story-biz-name { font-size: 14px; font-weight: 600; color: #fff; }
+#halal-map-root .story-biz-time { font-size: 11px; color: rgba(255,255,255,0.6); }
+#halal-map-root .story-media-container {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+#halal-map-root .story-media-container img,
+#halal-map-root .story-media-container video {
+  width: 100%; height: 100%; object-fit: contain;
+  user-select: none; -webkit-user-select: none;
+}
+#halal-map-root .story-nav-area {
+  position: absolute; top: 0; bottom: 0; width: 35%;
+  z-index: 5; cursor: pointer;
+}
+#halal-map-root .story-nav-prev { left: 0; }
+#halal-map-root .story-nav-next { right: 0; }
+#halal-map-root .story-nav-center {
+  position: absolute; top: 0; bottom: 0; left: 35%; width: 30%;
+  z-index: 5; cursor: pointer;
+}
+#halal-map-root .story-swipe-hint {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.4); font-size: 12px;
+  display: flex; align-items: center; gap: 6px;
+  z-index: 5; pointer-events: none;
+}
+#halal-map-root .story-swipe-hint svg { width: 16px; height: 16px; }
+
+/* Story review bar (like Instagram reply) */
+#halal-map-root .story-review-bar {
+  position: absolute; bottom: 70px; left: 0; right: 0;
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px; z-index: 10;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.4);
+  touch-action: auto;
+}
+#halal-map-root .story-review-stars { display: flex; gap: 1px; flex-shrink: 0; touch-action: auto; }
+#halal-map-root .story-review-stars .star-input {
+  font-size: 14px; cursor: pointer; color: rgba(255,255,255,0.35);
+  transition: color 0.15s; line-height: 1;
+}
+#halal-map-root .story-review-stars .star-input.active,
+#halal-map-root .story-review-stars .star-input:hover { color: #fbbf24; }
+#halal-map-root .story-review-input {
+  flex: 1; font-size: 13px; padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12); color: #fff;
+  outline: none; font-family: inherit;
+  user-select: auto; -webkit-user-select: auto;
+  touch-action: auto;
+  transition: border-color 0.2s, background 0.2s;
+}
+#halal-map-root .story-review-input:focus {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.18);
+}
+#halal-map-root .story-review-input::placeholder { color: rgba(255,255,255,0.5); }
+#halal-map-root .story-review-send {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.15s;
+  touch-action: auto;
+}
+#halal-map-root .story-review-send:hover { background: #007aff; color: #fff; border-color: #007aff; }
+#halal-map-root .story-review-send:disabled { opacity: 0.35; cursor: default; background: rgba(255,255,255,0.08); }
+#halal-map-root .story-review-bar-login {
+  position: absolute; bottom: 72px; left: 0; right: 0; z-index: 5;
+  text-align: center; font-size: 12px; color: rgba(255,255,255,0.4);
+  padding: 6px 12px;
+}
+#halal-map-root .story-review-bar-login a { color: #007aff; text-decoration: none; font-weight: 500; }
+#halal-map-root .story-review-msg {
+  position: absolute; bottom: 72px; left: 0; right: 0; z-index: 6;
+  text-align: center; font-size: 12px; color: #22c55e;
+  padding: 6px 12px; background: linear-gradient(transparent, rgba(0,0,0,0.4));
+}
+#halal-map-root .story-review-msg.done { color: #22c55e; }
+#halal-map-root .story-review-msg.error { color: #ef4444; }
+
+/* Report button in story viewer */
+#halal-map-root .story-report-btn {
+  position: absolute; top: 14px; right: 54px; z-index: 11;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: none; color: #fff; font-size: 16px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  padding: 6px; box-sizing: border-box;
+  transition: background 0.2s;
+}
+#halal-map-root .story-report-btn:hover { background: rgba(255,255,255,0.3); }
+#halal-map-root .story-report-btn svg { width: 16px; height: 16px; }
+
+/* Story report overlay */
+#halal-map-root .story-report-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#halal-map-root .story-report-overlay.show { opacity: 1; pointer-events: auto; }
+
+#halal-map-root .story-report-modal {
+  width: 100%; max-width: 480px;
+  background: var(--surface,#1c1c1e);
+  border-radius: 16px 16px 0 0;
+  padding: 20px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  max-height: 80vh; overflow-y: auto;
+}
+#halal-map-root .story-report-overlay.show .story-report-modal { transform: translateY(0); }
+
+#halal-map-root .story-report-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+#halal-map-root .story-report-header h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text,#fff); }
+#halal-map-root .story-report-close {
+  background: none; border: none; color: var(--text-muted,#999);
+  font-size: 24px; cursor: pointer; padding: 0; line-height: 1;
+}
+
+#halal-map-root .story-report-reasons {
+  display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;
+}
+#halal-map-root .story-report-reasons label {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  cursor: pointer; font-size: 14px; color: var(--text,#fff);
+  transition: background 0.2s;
+}
+#halal-map-root .story-report-reasons label:hover { background: rgba(255,255,255,0.1); }
+#halal-map-root .story-report-reasons input[type="radio"] {
+  accent-color: #007aff; margin: 0; flex-shrink: 0;
+}
+
+#halal-map-root .story-report-comment {
+  width: 100%; box-sizing: border-box;
+  padding: 10px 12px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  color: var(--text,#fff); font-size: 13px; font-family: inherit;
+  resize: vertical; min-height: 60px;
+}
+#halal-map-root .story-report-comment:focus { outline: none; border-color: #007aff; }
+#halal-map-root .story-report-char-count {
+  font-size: 11px; color: var(--text-muted,#666);
+  text-align: right; margin-top: 4px;
+}
+
+#halal-map-root .story-report-error {
+  font-size: 13px; color: #ff453a;
+  margin-top: 8px; display: none;
+}
+#halal-map-root .story-report-success {
+  font-size: 13px; color: #30d158;
+  margin-top: 8px; display: none;
+}
+
+#halal-map-root .story-report-footer {
+  display: flex; gap: 10px; margin-top: 16px;
+}
+#halal-map-root .story-report-footer button {
+  flex: 1; padding: 10px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; cursor: pointer;
+  border: none; transition: opacity 0.2s;
+}
+#halal-map-root .story-report-cancel {
+  background: rgba(255,255,255,0.1); color: var(--text,#fff);
+}
+#halal-map-root .story-report-cancel:hover { opacity: 0.8; }
+#halal-map-root .story-report-submit {
+  background: #007aff; color: #fff;
+}
+#halal-map-root .story-report-submit:disabled { opacity: 0.4; cursor: default; }
+#halal-map-root .story-report-submit:hover:not(:disabled) { opacity: 0.9; }
+
+/* Popup logo with story ring */
+#halal-map-root .story-popup-logo-wrap {
+  position: relative; display: inline-block; cursor: pointer;
+  width: 48px; height: 48px; flex-shrink: 0;
+}
+#halal-map-root .story-popup-logo {
+  width: 100%; height: 100%; border-radius: 50%;
+  object-fit: cover; display: block;
+  border: 2px solid var(--accent);
+}
+#halal-map-root .story-popup-ring {
+  position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: story-rotate 2s ease-in-out infinite;
+  pointer-events: none;
+}
+#halal-map-root .story-popup-ring::before {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent);
+  animation: story-spin 1.5s linear infinite;
+}
+@keyframes story-spin {
+  to { transform: rotate(360deg); }
+}
+
+#halal-map-root .halal-stars { display: inline-flex; gap: 2px; }
+#halal-map-root .halal-star { font-size: 16px; line-height: 1; }
+#halal-map-root .halal-star.filled { color: #fbbf24; }
+#halal-map-root .halal-star.empty { color: var(--feedback-star-empty); }
+#halal-map-root .halal-rating-display {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+}
+#halal-map-root .halal-rating-avg { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+#halal-map-root .halal-rating-count { font-size: 12px; color: var(--text-secondary); }
+
+#halal-map-root .halal-feedback-section { margin-top: 20px; padding: 16px 4px 4px; border-top: 1px solid var(--glass-border); }
+#halal-map-root .halal-feedback-title {
+  font-size: 13px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--text-secondary); margin-bottom: 12px;
+}
+#halal-map-root .halal-feedback-form { margin-bottom: 16px; }
+#halal-map-root .halal-feedback-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+#halal-map-root .halal-feedback-stars {
+  display: flex; flex-direction: row-reverse; gap: 4px; margin-bottom: 8px; justify-content: flex-end;
+}
+#halal-map-root .halal-feedback-stars .star-input {
+  font-size: 28px; cursor: pointer; color: var(--feedback-star-empty);
+  transition: color 0.15s; line-height: 1; user-select: none; -webkit-user-select: none;
+}
+#halal-map-root .halal-feedback-stars .star-input:hover,
+#halal-map-root .halal-feedback-stars .star-input:hover ~ .star-input,
+#halal-map-root .halal-feedback-stars .star-input.active,
+#halal-map-root .halal-feedback-stars .star-input.active ~ .star-input { color: #fbbf24; }
+#halal-map-root .halal-feedback-input {
+  width: 100%; background: var(--input-bg); border: 1px solid var(--input-border);
+  color: var(--input-text); outline: none; border-radius: 10px;
+  padding: 10px 14px; font-size: 12px; resize: vertical; min-height: 60px;
+  font-family: 'Poppins', sans-serif; box-sizing: border-box; margin-bottom: 8px;
+}
+#halal-map-root .halal-feedback-input:focus { border-color: var(--accent); }
+#halal-map-root .halal-feedback-name-row { display: flex; gap: 8px; margin-bottom: 8px; }
+#halal-map-root .halal-feedback-name-input {
+  flex: 1; background: var(--input-bg); border: 1px solid var(--input-border);
+  color: var(--input-text); outline: none; border-radius: 10px;
+  padding: 10px 14px; font-size: 12px; font-family: 'Poppins', sans-serif;
+}
+#halal-map-root .halal-feedback-name-input:focus { border-color: var(--accent); }
+#halal-map-root .halal-feedback-submit {
+  padding: 8px 18px; border-radius: 10px; border: 1px solid var(--input-border);
+  background: var(--input-bg); color: var(--input-text); font-size: 11px;
+  font-weight: 700; cursor: pointer; text-transform: uppercase;
+  letter-spacing: 0.5px; transition: all 0.2s; white-space: nowrap;
+}
+#halal-map-root .halal-feedback-submit:hover { border-color: var(--btn-hover-border); background: var(--badge-bg); color: var(--btn-hover-text); transform: translateY(-1px); }
+#halal-map-root .halal-feedback-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+#halal-map-root .halal-feedback-item {
+  padding: 16px 18px; background: var(--section-bg); border: 1px solid var(--section-border);
+  border-radius: var(--radius-sm); margin-bottom: 10px;
+}
+#halal-map-root .halal-feedback-item:last-child { margin-bottom: 0; }
+#halal-map-root .halal-feedback-item-name {
+  font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px;
+}
+#halal-map-root .halal-feedback-item-date {
+  font-size: 10px; color: var(--text-secondary); margin-bottom: 4px;
+}
+#halal-map-root .halal-feedback-item-comment {
+  font-size: 12px; color: var(--text-secondary); line-height: 1.5;
+}
+#halal-map-root .halal-feedback-success {
+  text-align: center; padding: 10px; font-size: 12px; font-weight: 600;
+  color: #22c55e; background: rgba(34,197,94,0.1); border-radius: 10px; margin-bottom: 12px;
+}
+#halal-map-root .halal-feedback-error {
+  text-align: center; padding: 10px; font-size: 12px; font-weight: 600;
+  color: #ef4444; background: rgba(239,68,68,0.1); border-radius: 10px; margin-bottom: 12px;
+}
+#halal-map-root .halal-feedback-login-hint {
+  font-size: 11px; color: var(--text-secondary); text-align: center; padding: 8px;
+  background: var(--section-bg); border: 1px solid var(--section-border); border-radius: 10px; margin-bottom: 12px;
+}
+
+#halal-map-root .journey-cancel-fab {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  background: rgba(239, 68, 68, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 40px;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#halal-map-root .journey-cancel-fab:hover {
+  background: rgba(239, 68, 68, 1);
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 6px 28px rgba(239, 68, 68, 0.45);
+}
+#halal-map-root .jcf-inner {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 20px;
+}
+@media (max-width: 640px) {
+#halal-map-root .journey-cancel-fab { bottom: 80px; }
+#halal-map-root .jcf-label { display: none; }
+#halal-map-root .jcf-inner { padding: 12px; }
+}
+  /* Sponsored Discovery Drawer */
+#halal-map-root #discovery-drawer {
+position: fixed; bottom: 0; left: 0; right: 0;
+z-index: 36; background: var(--glass-bg);
+backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+border-top: 1px solid var(--glass-border);
+box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
+border-radius: 24px 24px 0 0;
+transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+will-change: transform;
+touch-action: none;
+  }
+#halal-map-root #discovery-drawer.collapsed { transform: translateY(calc(100% - 80px)); }
+#halal-map-root #discovery-drawer.medium { transform: none; max-height: 35vh; overflow-y: auto; }
+#halal-map-root #discovery-drawer.full { transform: translateY(0); }
+#halal-map-root #discovery-drawer.dd-hidden { visibility: hidden; pointer-events: none; opacity: 0; }
+#halal-map-root .dd-close {
+position: absolute; top: 14px; right: 16px; z-index: 2;
+width: 30px; height: 30px; border-radius: 50%; border: none;
+background: var(--btn-bg); color: var(--text-secondary);
+cursor: pointer; display: flex; align-items: center; justify-content: center;
+transition: all 0.2s ease;
+  }
+#halal-map-root .dd-close:hover { background: rgba(239,68,68,0.2); color: #ef4444; transform: scale(1.1); }
+#halal-map-root .dd-close svg { width: 16px; height: 16px; }
+#halal-map-root .dd-badge-expiry {
+font-size: 10px; color: var(--text-muted); margin: 2px 0 6px;
+display: flex; align-items: center; gap: 4px;
+  }
+#halal-map-root .dd-card-logo {
+width: 32px; height: 32px; border-radius: 50%; object-fit: contain;
+flex-shrink: 0; background: var(--section-bg);
+display: flex; align-items: center; justify-content: center;
+  }
+#halal-map-root .dd-card-name-row {
+display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+  }
+#halal-map-root .dd-handle {
+width: 36px; height: 4px; border-radius: 2px;
+background: var(--text-secondary); opacity: 0.5;
+margin: 10px auto 6px; cursor: grab; flex-shrink: 0;
+  }
+#halal-map-root .dd-header {
+display: flex; align-items: center; justify-content: space-between;
+padding: 4px 16px 8px;
+  }
+#halal-map-root .dd-title { font-weight: 700; font-size: 15px; color: var(--text-primary); display:flex; align-items:center; gap:6px; }
+#halal-map-root .dd-title svg { width:16px;height:16px;color:var(--accent); }
+#halal-map-root #discovery-drawer .dd-title svg { color:#fbbf24; }
+#halal-map-root .dd-weather { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-secondary); cursor:pointer; padding-right:44px; }
+#halal-map-root .dd-weather-temp { font-weight:600; font-size:15px; color:var(--text-primary); }
+#halal-map-root .dd-weather-icon { font-size:18px; }
+#halal-map-root .dd-body {
+padding: 0 12px 12px; overflow-x: auto; overflow-y: hidden;
+display: flex; gap: 12px; scroll-behavior: smooth;
+-webkit-overflow-scrolling: touch;
+touch-action: pan-x;
+  }
+#halal-map-root .dd-body::-webkit-scrollbar { display: none; }
+#halal-map-root .dd-card {
+min-width: 250px; max-width: 320px; flex-shrink: 0;
+background: var(--section-bg); border: 1px solid #4b5563;
+border-radius: 14px; overflow: hidden;
+transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+display: flex; flex-direction: column;
+  }
+#halal-map-root .dd-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+#halal-map-root .dd-card-img { width:100%; height:100px; object-fit:cover; background:var(--glass-border); display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:28px; }
+#halal-map-root .dd-card-body { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; }
+#halal-map-root .dd-card-cat { font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:2px; display:flex; align-items:center; gap:4px; }
+#halal-map-root .dd-card-name { font-weight:600; font-size:14px; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#halal-map-root .dd-card-desc { font-size:11px; color:var(--text-secondary); margin:4px 0 8px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; flex: 1; }
+#halal-map-root .dd-card-actions { display:flex; gap:4px; flex-wrap:wrap; margin-top: auto; padding-top: 4px; }
+#halal-map-root .dd-card-btn {
+font-size:10px; padding:4px 8px; border-radius:var(--radius-sm); border:1px solid var(--input-border);
+background:var(--input-bg); color:var(--input-text); cursor:pointer;
+transition:all 0.2s ease; text-decoration:none; display:inline-flex; align-items:center; gap:3px;
+white-space:nowrap;
+  }
+#halal-map-root .dd-card-btn:hover { background:var(--accent); color:var(--btn-hover-text); border-color:var(--accent); transform:translateY(-1px); }
+#halal-map-root #discovery-drawer .dd-card-btn:hover { background:#fbbf24; border-color:#fbbf24; color:#fff; }
+
+/* Status button pulse dot */
+#halal-map-root .ls-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.25); position: relative; flex-shrink: 0;
+}
+#halal-map-root .ls-dot.ls-live {
+  background: #22d3ee;
+}
+#halal-map-root .ls-dot.ls-live::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid #22d3ee;
+  animation: ls-pulse 2s ease-out infinite; opacity: 0;
+}
+#halal-map-root .halal-sb-name .ls-dot,
+#halal-map-root .vp-name .ls-dot,
+#halal-map-root .story-biz-name .ls-dot { margin-right: 6px; vertical-align: middle; }
+@keyframes ls-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+#halal-map-root .dd-card-btn.list-status.has-story { border-color: rgba(34,211,238,0.3); }
+#halal-map-root .dd-card-btn.list-status.has-story:hover { border-color: #22d3ee; background: rgba(34,211,238,0.1); color: #22d3ee; }
+#halal-map-root .dd-sponsored-badge {
+display:inline-flex; align-items:center; gap:3px;
+font-size:9px; font-weight:700; text-transform:uppercase;
+background:rgba(251,191,36,0.15); color:#fbbf24;
+padding:2px 6px; border-radius:4px; margin-left:6px;
+letter-spacing:0.3px; align-self:flex-start;
+  }
+#halal-map-root .dd-card-badges { margin:2px 0 4px; display:flex; align-items:center; gap:4px; }
+#halal-map-root .dd-card-name-col { flex:1; min-width:0; }
+#halal-map-root .dd-card-date { font-size:10px; color:var(--text-secondary); margin:2px 0 4px; }
+#halal-map-root .dd-access-badge { display:inline-flex; align-items:center; font-size:9px; font-weight:700; text-transform:uppercase; padding:2px 6px; border-radius:4px; letter-spacing:0.3px; }
+#halal-map-root .dd-access-free { background:rgba(34,197,94,0.15); color:#22c55e; }
+#halal-map-root .dd-access-paid { background:rgba(22,163,74,0.15); color:#16a34a; }
+#halal-map-root .dd-empty {
+padding: 20px; text-align: center; color: var(--text-secondary);
+font-size: 13px; width: 100%;
+  }
+#halal-map-root #list-drawer {
+position: fixed; bottom: 0; left: 0; right: 0;
+z-index: 36; background: var(--glass-bg);
+backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+border-top: 1px solid var(--glass-border);
+box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
+border-radius: 24px 24px 0 0;
+transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+will-change: transform;
+touch-action: none;
+max-height: 40vh;
+display: flex;
+flex-direction: column;
+  }
+#halal-map-root #list-drawer.collapsed { transform: translateY(calc(100% - 40px)); }
+#halal-map-root #list-drawer.medium { transform: translateY(calc(100% - 35vh)); }
+#halal-map-root #list-drawer.full { transform: translateY(0); }
+#halal-map-root #list-drawer.ld-hidden { visibility: hidden; pointer-events: none; opacity: 0; }
+#halal-map-root .ld-close {
+position: absolute; top: 14px; right: 16px; z-index: 2;
+width: 30px; height: 30px; border-radius: 50%; border: none;
+background: var(--btn-bg); color: var(--text-secondary);
+cursor: pointer; display: flex; align-items: center; justify-content: center;
+transition: all 0.2s ease;
+  }
+#halal-map-root .ld-close:hover { background: rgba(239,68,68,0.2); color: #ef4444; transform: scale(1.1); }
+#halal-map-root .ld-close svg { width: 16px; height: 16px; }
+#halal-map-root .ld-header {
+display: flex; align-items: center; justify-content: space-between;
+padding: 4px 48px 8px 0;
+  }
+#halal-map-root .ld-title { font-weight: 700; font-size: 15px; color: var(--text-primary); display:flex; align-items:center; gap:6px; padding-left:16px; }
+#halal-map-root .ld-title svg { width:16px;height:16px;color:var(--accent); }
+#halal-map-root .jd-weather,
+#halal-map-root .ld-weather { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-secondary); cursor:pointer; }
+#halal-map-root .jd-weather-temp,
+#halal-map-root .ld-weather-temp { font-weight:600; font-size:15px; color:var(--text-primary); }
+#halal-map-root .jd-weather-icon,
+#halal-map-root .ld-weather-icon { font-size:18px; }
+#halal-map-root .ld-handle {
+width: 36px; height: 4px; border-radius: 2px;
+background: var(--text-secondary); opacity: 0.5;
+margin: 10px auto 6px; cursor: grab; flex-shrink: 0;
+  }
+#halal-map-root .ld-body {
+padding: 0 12px 12px; overflow-x: auto; overflow-y: auto;
+display: flex; gap: 12px; scroll-behavior: smooth;
+-webkit-overflow-scrolling: touch;
+touch-action: pan-x;
+flex: 1;
+min-height: 0;
+  }
+#halal-map-root .ld-body::-webkit-scrollbar { display: none; }
+#halal-map-root .ld-body .hc-badge { font-size: 7px !important; padding: 1px 6px !important; }
+  @media (max-width:640px) {
+#halal-map-root #discovery-drawer.collapsed { transform: translateY(calc(100% - 40px)); }
+#halal-map-root #discovery-drawer.medium { transform: none; max-height: 55vh; overflow-y: auto; }
+#halal-map-root #list-drawer.collapsed { transform: translateY(calc(100% - 40px)); }
+#halal-map-root #list-drawer.medium { transform: translateY(calc(100% - 55vh)); }
+#halal-map-root .dd-card { min-width: 230px; max-width: 300px; }
+  }
+
+  /* Jobs Drawer */
+#halal-map-root #jobs-drawer {
+position: fixed; bottom: 0; left: 0; right: 0;
+z-index: 36;
+background: var(--glass-bg);
+backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+border-top: 1px solid var(--glass-border);
+box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
+border-radius: 24px 24px 0 0;
+transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+will-change: transform;
+touch-action: none;
+max-height: 80vh;
+display: flex;
+flex-direction: column;
+transform: translateY(100%);
+  }
+#halal-map-root #jobs-drawer.jd-open { transform: translateY(0); }
+#halal-map-root #jobs-drawer.jd-hidden { display: none; }
+#halal-map-root .jd-handle {
+width: 36px; height: 4px; border-radius: 2px;
+background: var(--text-secondary); opacity: 0.5;
+margin: 10px auto 6px; cursor: grab; flex-shrink: 0;
+  }
+#halal-map-root .jd-close {
+position: absolute; top: 14px; right: 16px; z-index: 2;
+width: 30px; height: 30px; border-radius: 50%; border: none;
+background: var(--btn-bg); color: var(--text-secondary);
+cursor: pointer; display: flex; align-items: center; justify-content: center;
+transition: all 0.2s ease;
+  }
+#halal-map-root .jd-close:hover { background: rgba(239,68,68,0.2); color: #ef4444; transform: scale(1.1); }
+#halal-map-root .jd-close svg { width: 16px; height: 16px; }
+#halal-map-root .jd-header {
+display: flex; align-items: center; justify-content: space-between;
+padding: 4px 48px 8px 16px;
+  }
+#halal-map-root .jd-title { font-weight: 700; font-size: 15px; color: var(--text-primary); display:flex; align-items:center; gap:6px; }
+#halal-map-root .jd-title svg { width:16px;height:16px;color:var(--accent); }
+#halal-map-root .jd-toolbar {
+display: flex; gap: 6px; padding: 4px 12px 8px; flex-wrap: wrap;
+  }
+#halal-map-root .jd-search {
+flex: 0 1 160px; min-width: 70px;
+background: var(--input-bg); border: 1px solid var(--input-border);
+color: var(--input-text); outline: none; border-radius: 6px;
+padding: 5px 8px; font-size: 12px;
+  }
+#halal-map-root .jd-search:focus { border-color: var(--accent); }
+#halal-map-root .jd-search::placeholder { color: var(--input-placeholder); }
+#halal-map-root .jd-filter {
+background: var(--input-bg); border: 1px solid var(--input-border);
+color: var(--input-text); outline: none; border-radius: 6px;
+padding: 5px 8px; font-size: 12px; cursor: pointer;
+appearance: none; -webkit-appearance: none;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3Csvg%3E");
+background-repeat: no-repeat; background-position: right 6px center; padding-right: 20px;
+  }
+#halal-map-root .jd-filter option { background: var(--dropdown-option-bg); color: var(--input-text); }
+@media (max-width:480px) {
+  #halal-map-root .jd-search { flex: 1; font-size: 11px; padding: 4px 6px; min-width: 0; width: auto; box-sizing: border-box; }
+  #halal-map-root .jd-filter { flex: 1; padding: 4px 6px; font-size: 11px; padding-right: 14px; width: auto; box-sizing: border-box; }
+  #halal-map-root .jd-toolbar { gap: 4px; padding: 4px 8px 8px; }
+}
+#halal-map-root .jd-body {
+flex: 1; padding: 0 12px 12px;
+overflow-x: auto; overflow-y: hidden;
+display: flex; gap: 12px; scroll-behavior: smooth;
+-webkit-overflow-scrolling: touch; touch-action: pan-x;
+  }
+#halal-map-root .jd-body::-webkit-scrollbar { display: none; }
+#halal-map-root .jd-empty {
+padding: 20px; text-align: center; color: var(--text-secondary); font-size: 13px;
+min-width: 100%;
+  }
+#halal-map-root .jd-card {
+min-width: 200px; max-width: 220px; flex-shrink: 0;
+background: var(--section-bg); border: 1px solid #4b5563;
+border-radius: 14px; overflow: hidden;
+transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+  }
+#halal-map-root .jd-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+#halal-map-root .jd-card-top {
+height: 80px; background: var(--glass-border);
+display: flex; align-items: center; justify-content: center;
+color: var(--text-secondary); font-size: 28px;
+  }
+#halal-map-root .jd-card-body { padding: 10px 12px 12px; }
+#halal-map-root .jd-card-cat {
+font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+color: var(--accent); margin-bottom: 2px;
+  }
+#halal-map-root .jd-card-title {
+font-weight: 600; font-size: 13px; color: var(--text-primary);
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+#halal-map-root .jd-card-company {
+font-size: 11px; color: var(--text-secondary); margin-bottom: 4px;
+  }
+#halal-map-root .jd-card-meta {
+display: flex; gap: 6px; flex-wrap: wrap; font-size: 10px; color: var(--text-primary); margin-bottom: 8px;
+  }
+#halal-map-root .jd-card-meta span { display: inline-flex; align-items: center; gap: 3px; }
+#halal-map-root .jd-card-desc {
+font-size: 11px; color: var(--text-secondary); line-height: 1.4;
+display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px;
+  }
+#halal-map-root .jd-card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+#halal-map-root .jd-card-btn {
+font-size: 11px; padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--input-border);
+background: var(--input-bg); color: var(--input-text); cursor: pointer;
+transition: all 0.2s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;
+  }
+#halal-map-root .jd-card-btn:hover { background: var(--accent); color: var(--btn-hover-text); border-color: var(--accent); transform: translateY(-1px); }
+#halal-map-root .jd-card-btn.jd-apply-btn { background: var(--accent); color: #000; border-color: var(--accent); }
+#halal-map-root .jd-card-btn.jd-apply-btn:hover { opacity: 0.85; }
+#halal-map-root .jd-featured-badge {
+display: inline-flex; align-items: center; gap: 3px;
+font-size: 9px; font-weight: 700; text-transform: uppercase;
+background: rgba(251,191,36,0.15); color: #fbbf24;
+padding: 1px 5px; border-radius: 4px; letter-spacing: 0.3px;
+  }
+#halal-map-root .jd-card-status {
+font-size: 10px; padding: 1px 6px; border-radius: 4px;
+font-weight: 600;
+  }
+#halal-map-root .jd-card-status.pending { background: rgba(245,158,11,0.15); color: #f59e0b; }
+#halal-map-root .jd-card-status.approved { background: rgba(34,197,94,0.15); color: #22c55e; }
+#halal-map-root .jd-card-status.rejected { background: rgba(239,68,68,0.15); color: #ef4444; }
+#halal-map-root #events-drawer {
+position: fixed; bottom: 0; left: 0; right: 0;
+z-index: 36;
+background: var(--glass-bg);
+backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+border-top: 1px solid var(--glass-border);
+box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
+border-radius: 24px 24px 0 0;
+transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+will-change: transform;
+touch-action: none;
+max-height: 80vh;
+display: flex;
+flex-direction: column;
+transform: translateY(100%);
+}
+#halal-map-root #events-drawer.jd-open { transform: translateY(0); }
+#halal-map-root #events-drawer.jd-hidden { display: none; }
+
+/* Event drawer — purple theme */
+#halal-map-root #events-drawer .jd-title svg { color:#a855f7; }
+#halal-map-root #events-drawer .dd-card-cat { color: #a855f7; }
+#halal-map-root #events-drawer .dd-card-cat i[data-lucide] svg,
+#halal-map-root #events-drawer .dd-card-cat svg { color: #a855f7 !important; stroke: #a855f7; }
+#halal-map-root #events-drawer .story-ring-static,
+#halal-map-root #events-drawer .story-ring { --ring-color: #a855f7; --ring-glow: rgba(168,85,247,0.35); }
+#halal-map-root #events-drawer .dd-card-btn:hover { background: #a855f7; border-color: #a855f7; color: #fff; }
+#halal-map-root #events-drawer .dd-card-name-row { margin-bottom: 8px; }
+
+/* Keep map attribution closed by default */
+#halal-map-root .maplibregl-ctrl-attrib:not([open]) summary + * { display: none; }
